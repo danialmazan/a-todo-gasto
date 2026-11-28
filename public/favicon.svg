@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+<style>.ink{stroke:#171C3A}@media (prefers-color-scheme:dark){.ink{stroke:#EEF0F8}}</style>
+<path class="ink" d="M30 10.5a14 14 0 1 0 0 27" fill="none" stroke-width="5.2" stroke-linecap="round"/>
+<path d="M9 20.5h13c6 0 9-4 15-4h7" fill="none" stroke="#7B4FC4" stroke-width="3.6" stroke-linecap="round"/>
+<path d="M9 20.5h13c6 0 9 1 15 1h7" fill="none" stroke="#E5484D" stroke-width="3.6" stroke-linecap="round"/>
+<path d="M9 27.5h13c6 0 9 1 15 1h7" fill="none" stroke="#8A93A3" stroke-width="3.6" stroke-linecap="round"/>
+<path d="M9 27.5h13c6 0 9 4 15 4h7" fill="none" stroke="#E9792A" stroke-width="3.6" stroke-linecap="round"/>
+</svg>

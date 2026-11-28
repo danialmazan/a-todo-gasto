@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="es" data-theme="light" data-pair="b" data-chosen="cintas+b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A todo gasto · bocetos de identidad</title>
+<!-- Solo para bocetos: en el sitio real las fuentes irán autoalojadas con @fontsource -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800;900&family=Instrument+Sans:wght@400;600&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Hanken+Grotesk:wght@400;600&family=Sofia+Sans+Extra+Condensed:ital,wght@0,700;0,900;1,900&family=Sofia+Sans:wght@400;600&display=swap" rel="stylesheet">
+<script src="sketch-data.js"></script>
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --paper:#F6F7FB; --ink:#171C3A; --muted:#5B6178; --line:#D9DCE6; --panel:#FFFFFF;
+  --c01:#66707F; --c02:#6E7A2A; --c03:#0E6F7A; --c04:#CF6410; --c05:#2B9A5E;
+  --c06:#A8741C; --c07:#D9363E; --c08:#D35AB0; --c09:#2563D6; --c10:#5B2D93;
+  --radius-s:6px; --radius-l:18px;
+}
+:root[data-theme="dark"]{
+  --paper:#0F1630; --ink:#EEF0F8; --muted:#9AA1BD; --line:#2A335A; --panel:#151D3D;
+  --c01:#A3ACBA; --c02:#A9B653; --c03:#26A3AE; --c04:#FF9A45; --c05:#4FCB86;
+  --c06:#D8A447; --c07:#FF6B6F; --c08:#F7A2DC; --c09:#4F8BFF; --c10:#CDB4FF;
+}
+/* parejas tipográficas */
+:root[data-pair="a"]{--f-display:"Big Shoulders Display",sans-serif; --f-body:"Instrument Sans",sans-serif; --display-wght:900; --display-stretch:100%; --display-style:normal; --display-track:-0.01em}
+:root[data-pair="b"]{--f-display:"Bricolage Grotesque",sans-serif; --f-body:"Hanken Grotesk",sans-serif; --display-wght:800; --display-stretch:75%; --display-style:normal; --display-track:-0.025em}
+:root[data-pair="c"]{--f-display:"Sofia Sans Extra Condensed",sans-serif; --f-body:"Sofia Sans",sans-serif; --display-wght:900; --display-stretch:100%; --display-style:italic; --display-track:-0.005em}
+
+*{box-sizing:border-box}
+html{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
+.display{font-family:var(--f-display);font-weight:var(--display-wght);font-stretch:var(--display-stretch);font-style:var(--display-style);letter-spacing:var(--display-track);line-height:.92}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+
+/* ---------- barra de bocetos ---------- */
+.bar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;
+  padding:10px clamp(16px,4vw,40px);background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar h1{margin:0;font-size:1rem;font-weight:600}
+.bar .ctl{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px}
+.seg button{all:unset;cursor:pointer;padding:4px 12px;border-radius:999px;font-size:.875rem;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.lbl{font-size:.8125rem;color:var(--muted)}
+
+main{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 80px}
+section.board{padding:56px 0 8px}
+section.board>h2{font:600 1.375rem/1.2 var(--f-body);margin:0 0 6px}
+section.board>p.lede{margin:0 0 28px;color:var(--muted);max-width:66ch}
+
+/* ---------- logos ---------- */
+.logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.logo-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-l);padding:22px;display:flex;flex-direction:column;gap:18px}
+.logo-card h3{margin:0;font-size:1rem}
+.logo-card p{margin:0;color:var(--muted);font-size:.9375rem}
+.lockup{display:flex;align-items:center;gap:10px}
+.lockup .word{font-size:2.6rem}
+.lockup svg{width:52px;height:52px;flex:none}
+.sizes{display:flex;gap:16px;align-items:flex-end;border-top:1px solid var(--line);padding-top:14px}
+.sizes svg{display:block}
+.sizes .bar-demo{margin-left:auto;white-space:nowrap;display:flex;align-items:center;gap:6px;font:600 .9375rem var(--f-body);padding:6px 10px;border:1px solid var(--line);border-radius:var(--radius-s)}
+.sizes .bar-demo span{font-family:var(--f-display);font-weight:var(--display-wght);font-stretch:var(--display-stretch);font-style:var(--display-style);font-size:1.15rem}
+
+/* ---------- tipografía ---------- */
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.pair{all:unset;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-l);padding:22px;display:flex;flex-direction:column;gap:12px}
+.pair[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pair:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.pair .t{font-size:3.1rem}
+.pair .n{font-size:2.2rem}
+.pair .b{font-size:.9375rem;max-width:44ch}
+.pair .who{font-size:.8125rem;color:var(--muted)}
+
+/* ---------- paleta ---------- */
+.palettes{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.pal{border-radius:var(--radius-l);padding:22px;border:1px solid var(--line)}
+.pal.light{background:#F6F7FB;color:#171C3A}
+.pal.dark{background:#0F1630;color:#EEF0F8;border-color:#2A335A}
+.pal h3{margin:0 0 14px;font-size:1rem}
+.sw{display:grid;grid-template-columns:28px 22px 1fr auto;gap:10px;align-items:center;padding:5px 0;font-size:.875rem}
+.sw i{width:28px;height:18px;border-radius:4px;display:block}
+.sw svg{width:18px;height:18px}
+.sw code{font:400 .75rem/1 ui-monospace,monospace;opacity:.7}
+.pal .stack{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:14px}
+.note{font-size:.875rem;color:var(--muted);max-width:72ch;margin-top:16px}
+
+/* ---------- maquetas ---------- */
+.mock-wrap{display:grid;grid-template-columns:minmax(0,1fr) 375px;gap:28px;align-items:start}
+@media (max-width:1100px){.mock-wrap{grid-template-columns:1fr}}
+.frame{border:1px solid var(--line);border-radius:var(--radius-l);background:var(--paper);overflow:hidden}
+.frame .chrome{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);font-size:.875rem}
+.chrome .brand{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:var(--display-wght);font-stretch:var(--display-stretch);font-style:var(--display-style);font-size:1.25rem;letter-spacing:var(--display-track);text-decoration:none}
+.chrome .brand svg{width:22px;height:22px}
+.chrome .crumb{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.chrome .crumb b{font-weight:600;color:var(--ink)}
+.chrome .right{display:flex;gap:10px;align-items:center;color:var(--muted)}
+.chrome .right b{color:var(--ink)}
+.frame-label{font-size:.8125rem;color:var(--muted);margin:0 0 8px}
+
+/* apertura */
+.hero{padding:clamp(24px,4vw,44px) clamp(18px,3vw,36px) 28px}
+.hero .kicker{margin:0 0 8px;font-size:1rem;color:var(--muted)}
+.hero .big{display:block;width:100%;height:auto}
+.hero .say{margin:6px 0 22px;font-size:1.1rem;max-width:52ch}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stats div{background:var(--paper);padding:12px 14px}
+.stats strong{display:block;white-space:nowrap;font-family:var(--f-display);font-weight:var(--display-wght);font-stretch:var(--display-stretch);font-style:var(--display-style);font-size:1.9rem;line-height:1}
+.stats span{font-size:.8125rem;color:var(--muted)}
+.mobile .stats{grid-template-columns:1fr 1fr}
+.mobile .stats strong{font-size:1.55rem}
+
+/* sankey */
+.sankey-box{padding:18px clamp(12px,2vw,24px) 22px}
+.sankey-box .head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.sankey-box h4{margin:0;font:600 1.125rem var(--f-body)}
+.sankey-box .hint{font-size:.8125rem;color:var(--muted)}
+svg.sankey{display:block;width:100%;height:auto;overflow:visible}
+svg.sankey .rib{transition:opacity .35s, d .6s}
+svg.sankey .rib:hover{opacity:.95}
+svg.sankey text{font:500 13px var(--f-body);fill:var(--ink)}
+svg.sankey text.v{fill:var(--muted);font-weight:400}
+svg.sankey .node{cursor:pointer}
+svg.sankey .node:focus-visible rect{stroke:var(--ink);stroke-width:2}
+.back{all:unset;cursor:pointer;font-size:.875rem;text-decoration:underline;text-underline-offset:3px}
+
+/* móvil: 100 € */
+.mobile{width:375px;max-width:100%}
+.hundred{padding:16px}
+.hundred h4{margin:0 0 2px;font:600 1.0625rem var(--f-body)}
+.hundred .sub{margin:0 0 12px;font-size:.8125rem;color:var(--muted)}
+.strip{display:flex;height:18px;border-radius:9px;overflow:hidden;margin-bottom:12px}
+.rows{list-style:none;margin:0;padding:0}
+.rows>li{border-top:1px solid var(--line)}
+.row{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:center;padding:10px 2px;min-height:44px}
+.row:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.row .name{font-size:.9375rem;line-height:1.2}
+.row .eur{font-family:var(--f-display);font-weight:var(--display-wght);font-stretch:var(--display-stretch);font-style:var(--display-style);font-size:1.3rem;font-variant-numeric:tabular-nums}
+.row .meter{grid-column:2/4;height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.row .meter i{display:block;height:100%}
+.row svg{width:20px;height:20px}
+.sub-rows{list-style:none;margin:0 0 8px 30px;padding:0;display:none}
+li.open .sub-rows{display:block}
+.sub-rows li{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:.875rem;padding:5px 0;border-top:1px dashed var(--line)}
+.sub-rows li span:last-child{font-variant-numeric:tabular-nums;color:var(--muted)}
+
+.mock-desc{margin:18px 0 0;color:var(--muted);font-size:.9375rem;max-width:72ch}
+footer.sk{margin-top:64px;padding-top:16px;border-top:1px solid var(--line);font-size:.8125rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>A todo gasto · bocetos de identidad</h1>
+  <div class="ctl">
+    <span class="lbl" id="lp">Tipografía</span>
+    <div class="seg" role="group" aria-labelledby="lp" id="pairSeg">
+      <button data-pair="a">A</button><button data-pair="b">B</button><button data-pair="c">C</button>
+    </div>
+    <span class="lbl" id="lt">Tema</span>
+    <div class="seg" role="group" aria-labelledby="lt" id="themeSeg">
+      <button data-theme="light">Claro</button><button data-theme="dark">Oscuro</button>
+    </div>
+  </div>
+</div>
+
+<main>
+<section class="board" id="logos">
+  <h2>Icono</h2>
+  <p class="lede">Tres maneras de llevar "a todo gas" al símbolo del euro. Cada una se ve junto al nombre, en tamaño favicon y en la barra compacta.</p>
+  <div class="logos" id="logoCards"></div>
+</section>
+
+<section class="board" id="tipo">
+  <h2>Tipografía</h2>
+  <p class="lede">Un título condensado y pesado con una sans de lectura cómoda. Al elegir una pareja se aplica a toda la página, maquetas incluidas.</p>
+  <div class="pairs" id="pairCards"></div>
+</section>
+
+<section class="board" id="paleta">
+  <h2>Colores de las diez funciones</h2>
+  <p class="lede">Un tono por división COFOG, ajustado por separado para fondo claro y oscuro. Cada color acompaña a un icono para no depender solo del color.</p>
+  <div class="palettes" id="palettes"></div>
+  <p class="note">Contraste frente al fondo: todos ≥ 3:1 en ambos temas (mínimo para elementos gráficos según WCAG). Con visión normal, la pareja más próxima es Servicios generales / Orden público (ΔE 22). Con deuteranopia simulada, la más próxima es Defensa / Salud: por eso cada función lleva icono y etiqueta directa. Los grupos de cada división usarán tonos del mismo color, más claros u oscuros.</p>
+</section>
+
+<section class="board" id="apertura">
+  <h2>Apertura</h2>
+  <p class="lede">La cifra total ya es el primer gráfico: sus cifras están cortadas en diez franjas proporcionales a lo que se gasta en cada función, y esas franjas salen hacia el diagrama de flujo.</p>
+  <div class="mock-wrap">
+    <div><p class="frame-label">Escritorio</p><div class="frame" id="heroDesk"></div></div>
+    <div><p class="frame-label">Móvil (375 px)</p><div class="frame mobile" id="heroMob"></div></div>
+  </div>
+</section>
+
+<section class="board" id="flujo">
+  <h2>¿En qué gastamos?</h2>
+  <p class="lede">En escritorio, un Sankey horizontal: pulsa una función para abrir sus grupos. En móvil, cada 100 € en filas que se despliegan. Ambas versiones usan los mismos datos y colores.</p>
+  <div class="mock-wrap">
+    <div><p class="frame-label">Escritorio</p><div class="frame"><div class="sankey-box">
+      <div class="head"><h4 id="skTitle"></h4><span class="hint" id="skHint">Pulsa una función para ver sus grupos</span></div>
+      <svg class="sankey" id="sankey" viewBox="0 0 760 470" role="img" aria-labelledby="skTitle"></svg>
+    </div></div></div>
+    <div><p class="frame-label">Móvil (375 px)</p><div class="frame mobile"><div class="hundred">
+      <h4>Cada 100 € de gasto público</h4>
+      <p class="sub" id="hSub"></p>
+      <div class="strip" id="strip" aria-hidden="true"></div>
+      <ul class="rows" id="rows"></ul>
+    </div></div></div>
+  </div>
+  <p class="mock-desc">Las partículas recorren solo las cintas de la función seleccionada (o todas durante la entrada inicial), con una densidad proporcional al importe. Se desactivan con "reducir movimiento". Los grupos que no llegan al 2 % de su función se agrupan en "Otros".</p>
+</section>
+
+<footer class="sk" id="skFoot"></footer>
+</main>
+
+<script>
+const D = window.SKETCH;
+const ICONS = { // trazos de 20×20, currentColor
+  GF01:'<path d="M3 17h14M4 8h12M10 3 3 7h14zM5.5 8v8M10 8v8M14.5 8v8"/>',
+  GF02:'<path d="M10 2.5 16 5v5c0 3.6-2.6 6.4-6 7.5C6.6 16.4 4 13.6 4 10V5z"/>',
+  GF03:'<path d="M10 2.5l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5L2.8 7.7l5-.6z"/>',
+  GF04:'<path d="M3 16 8 4M17 16 12 4M10 6v2M10 11v2"/>',
+  GF05:'<path d="M5 15c0-6 4-10 11-10 0 7-4 11-10 11M5 15l5-5"/>',
+  GF06:'<path d="M3 9.5 10 4l7 5.5M5 8v8h10V8M8.5 16v-4h3v4"/>',
+  GF07:'<path d="M8 3h4v5h5v4h-5v5H8v-5H3V8h5z"/>',
+  GF08:'<path d="M7 15.5a2 2 0 1 1-2-2 2 2 0 0 1 2 2zm0 0V5l9-2v10.5M16 13.5a2 2 0 1 1-2-2 2 2 0 0 1 2 2z"/>',
+  GF09:'<path d="M2 7.5 10 4l8 3.5-8 3.5zM5.5 9v4c2.5 2 6.5 2 9 0V9"/>',
+  GF10:'<path d="M3 11.5c2 0 3.5 1.5 5 1.5h3a1 1 0 0 0 0-2H9M3 16l2-1c1 0 4 1.5 6 1.5s4-2 6-4.5l-1-1-4 2.5"/><circle cx="12" cy="5.5" r="2.2"/>'
+};
+const icon = (c, cls='') => `<svg class="${cls}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[c]}</svg>`;
+const col = c => `var(--c${c.slice(2,4)})`;
+const fmt = (x, d=0) => { const s = x.toFixed(d).split('.'); s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.'); return s.join(','); };
+const total = D.total;
+const divs = D.divisions.map(d => ({...d, share: d.value/total}));
+const SHORT = {GF01:'Servicios generales',GF02:'Defensa',GF03:'Orden público',GF04:'Asuntos económicos',GF05:'Medio ambiente',GF06:'Vivienda y comunidad',GF07:'Salud',GF08:'Ocio, cultura y religión',GF09:'Educación',GF10:'Protección social'};
+const yearLbl = D.year + (D.provisional ? ' (provisional)' : '');
+
+/* ---------- bandas proporcionales (de mayor a menor, de arriba abajo) ---------- */
+const bandOrder = [...divs].sort((a,b)=>b.value-a.value);
+function bandStops(id){
+  let acc=0, s='';
+  for(const d of bandOrder){ const a=acc*100, b=(acc+=d.share)*100; s+=`<stop offset="${a}%" stop-color="${col(d.code)}"/><stop offset="${b}%" stop-color="${col(d.code)}"/>`; }
+  return `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${s}</linearGradient>`;
+}
+
+/* ---------- iconos ---------- */
+const LOGOS = [
+  {id:'cintas', name:'€ en cintas', text:'El euro se abre en corrientes de colores, como el diagrama de flujo. Se lee bien desde 16 px porque la forma básica es la del euro.',
+   svg: (s) => `<svg viewBox="0 0 48 48" width="${s}" height="${s}" aria-hidden="true">
+     <path d="M30 10.5a14 14 0 1 0 0 27" fill="none" stroke="var(--ink)" stroke-width="5.2" stroke-linecap="round"/>
+     <path d="M9 20.5h13c6 0 9-4 15-4h7" fill="none" stroke="var(--c10)" stroke-width="3.6" stroke-linecap="round"/>
+     <path d="M9 20.5h13c6 0 9 1 15 1h7" fill="none" stroke="var(--c07)" stroke-width="3.6" stroke-linecap="round" opacity=".95"/>
+     <path d="M9 27.5h13c6 0 9 1 15 1h7" fill="none" stroke="var(--c01)" stroke-width="3.6" stroke-linecap="round"/>
+     <path d="M9 27.5h13c6 0 9 4 15 4h7" fill="none" stroke="var(--c04)" stroke-width="3.6" stroke-linecap="round"/></svg>`},
+  {id:'cuenta', name:'Cuentarrevoluciones', text:'La esfera son las diez funciones con su peso real y la aguja está al máximo. Es el guiño más literal a "a todo gas"; pierde detalle a 16 px.',
+   svg: (s) => { let a=Math.PI, p=''; const cx=24, cy=30, r=18;
+     for(const d of bandOrder){ const a2=a+Math.PI*d.share; const x1=cx+r*Math.cos(a),y1=cy+r*Math.sin(a),x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2);
+       p+=`<path d="M${x1.toFixed(2)} ${y1.toFixed(2)}A${r} ${r} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}" stroke="${col(d.code)}" stroke-width="7" fill="none"/>`; a=a2; }
+     return `<svg viewBox="0 0 48 48" width="${s}" height="${s}" aria-hidden="true">${p}<path d="M24 30 39 19" stroke="var(--ink)" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="30" r="4" fill="var(--ink)"/><text x="24" y="44.5" text-anchor="middle" font-size="9" font-weight="800" fill="var(--ink)" font-family="var(--f-body)">€</text></svg>`; }},
+  {id:'rayas', name:'€ a rayas en cursiva', text:'El euro en cursiva y relleno con las diez franjas, como la cifra de la apertura. Las líneas de velocidad lo empujan hacia delante.',
+   svg: (s) => `<svg viewBox="0 0 48 48" width="${s}" height="${s}" aria-hidden="true"><defs>${bandStops('lg-'+s)}</defs>
+     <g transform="skewX(-12) translate(6 0)"><path d="M33 9.5a15 15 0 1 0 0 29" fill="none" stroke="url(#lg-${s})" stroke-width="7.5" stroke-linecap="round"/>
+     <path d="M9 21h17M9 28h15" stroke="url(#lg-${s})" stroke-width="5" stroke-linecap="round"/></g>
+     <path d="M2 17h5M1 24h4M2 31h5" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/></svg>`}
+];
+document.getElementById('logoCards').innerHTML = LOGOS.map(l => `
+  <article class="logo-card">
+    <div class="lockup"><span class="word display">A todo gasto</span>${l.svg(52)}</div>
+    <div><h3>${l.name}</h3><p>${l.text}</p></div>
+    <div class="sizes" aria-label="Tamaños pequeños">${l.svg(16)}${l.svg(24)}${l.svg(32)}
+      <span class="bar-demo"><span>A todo gasto</span>${l.svg(20)}</span></div>
+  </article>`).join('');
+
+/* ---------- parejas ---------- */
+const PAIRS = [
+  {k:'a', who:'Big Shoulders Display 900 + Instrument Sans', disp:'"Big Shoulders Display"', body:'"Instrument Sans"', w:900, st:'100%', sty:'normal'},
+  {k:'b', who:'Bricolage Grotesque 800 condensada + Hanken Grotesk', disp:'"Bricolage Grotesque"', body:'"Hanken Grotesk"', w:800, st:'75%', sty:'normal'},
+  {k:'c', who:'Sofia Sans Extra Condensed 900 cursiva + Sofia Sans', disp:'"Sofia Sans Extra Condensed"', body:'"Sofia Sans"', w:900, st:'100%', sty:'italic'},
+];
+document.getElementById('pairCards').innerHTML = PAIRS.map(p => `
+  <button class="pair" data-pair="${p.k}" aria-pressed="false">
+    <span class="t" style="font-family:${p.disp};font-weight:${p.w};font-stretch:${p.st};font-style:${p.sty};line-height:.9">A todo gasto</span>
+    <span class="n" style="font-family:${p.disp};font-weight:${p.w};font-stretch:${p.st};font-style:${p.sty};line-height:1">${fmt(total)} M€</span>
+    <span class="b" style="font-family:${p.body}">Las Administraciones Públicas gastaron ${fmt(D.pct_gdp,1)} € de cada 100 € producidos en España en ${D.year}. Sanidad, educación y pensiones concentran más de la mitad.</span>
+    <span class="who" style="font-family:${p.body}">${p.k.toUpperCase()} · ${p.who}</span>
+  </button>`).join('');
+
+/* ---------- paleta ---------- */
+const LIGHT={GF01:'#66707F',GF02:'#6E7A2A',GF03:'#0E6F7A',GF04:'#CF6410',GF05:'#2B9A5E',GF06:'#A8741C',GF07:'#D9363E',GF08:'#D35AB0',GF09:'#2563D6',GF10:'#5B2D93'};
+const DARK ={GF01:'#A3ACBA',GF02:'#A9B653',GF03:'#26A3AE',GF04:'#FF9A45',GF05:'#4FCB86',GF06:'#D8A447',GF07:'#FF6B6F',GF08:'#F7A2DC',GF09:'#4F8BFF',GF10:'#CDB4FF'};
+function lum(h){const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2];}
+const cr=(a,b)=>{const[x,y]=[lum(a),lum(b)].sort((p,q)=>p-q);return (y+.05)/(x+.05);};
+document.getElementById('palettes').innerHTML = [['light','Tema claro',LIGHT,'#F6F7FB'],['dark','Tema oscuro',DARK,'#0F1630']].map(([k,t,P,bg])=>`
+  <div class="pal ${k}"><h3>${t}</h3>
+  ${divs.map(d=>`<div class="sw"><i style="background:${P[d.code]}"></i><span style="color:${P[d.code]}">${icon(d.code)}</span><span>${d.code.slice(2)} · ${d.es}</span><code>${P[d.code]} · ${cr(P[d.code],bg).toFixed(1)}:1</code></div>`).join('')}
+  <div class="stack">${bandOrder.map(d=>`<span style="flex:${d.share};background:${P[d.code]}"></span>`).join('')}</div></div>`).join('');
+
+/* ---------- chrome del sitio ---------- */
+const brand = () => `<a class="brand" href="#">A todo gasto${LOGOS[window.LOGO||0].svg(22)}</a>`;
+const daMark = `<svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6h9v20H6zM17 6a9 9 0 0 1 9 9h-9z" fill="currentColor"/><path d="M17 17h9a9 9 0 0 1-9 9z" fill="currentColor" opacity=".42"/></svg>`;
+const chrome = (mobile) => `<div class="chrome"><span class="crumb">${daMark}${mobile?'':'<span>Daniel Almazán</span>'}<span>/</span>${brand()}</span><span class="right"><b>ES</b><span>EN</span><span aria-hidden="true">◐</span></span></div>`;
+
+/* ---------- apertura ---------- */
+function heroSVG(w, h, fs, id){
+  return `<svg class="big" viewBox="0 0 ${w} ${h}" role="img" aria-label="${fmt(total)} millones de euros"><defs>${bandStops(id)}</defs>
+    <text x="0" y="${h*0.86}" font-size="${fs}" fill="url(#${id})" style="font-family:var(--f-display);font-weight:var(--display-wght);font-stretch:var(--display-stretch);font-style:var(--display-style);letter-spacing:var(--display-track)">${fmt(total)}<tspan font-size="${fs*0.42}" fill="var(--ink)" dx="${fs*0.06}">M€</tspan></text></svg>`;
+}
+const stats = `<div class="stats">
+  <div><strong>${fmt(D.pct_gdp,1)} %</strong><span>del PIB</span></div>
+  <div><strong>${fmt(D.real_pc)} €</strong><span>por habitante (€ de 2025)</span></div>
+  <div><strong>${D.real_growth_prev>=0?'+':'−'}${fmt(Math.abs(D.real_growth_prev),1)} %</strong><span>real frente a ${D.year-1}</span></div>
+  <div><strong>${fmt(Math.round(D.per_second/100)*100)} €</strong><span>cada segundo</span></div></div>`;
+function renderHero(){
+  document.getElementById('heroDesk').innerHTML = chrome(false) + `<div class="hero">
+    <p class="kicker">En ${yearLbl}, las Administraciones Públicas gastaron</p>
+    ${heroSVG(760,170,190,'hb-d')}
+    <p class="say">Es todo el gasto del Estado, las comunidades autónomas, los ayuntamientos y la Seguridad Social, sin contar dos veces lo que se transfieren entre sí. Las franjas muestran en qué se usa.</p>
+    ${stats}</div>`;
+  document.getElementById('heroMob').innerHTML = chrome(true) + `<div class="hero">
+    <p class="kicker">En ${yearLbl}, las Administraciones Públicas gastaron</p>
+    ${heroSVG(340,96,104,'hb-m')}
+    <p class="say" style="font-size:1rem">Todo el gasto público consolidado: Estado, CCAA, ayuntamientos y Seguridad Social.</p>
+    ${stats}</div>`;
+}
+
+/* ---------- sankey ---------- */
+let open = null;
+const NS='http://www.w3.org/2000/svg';
+function renderSankey(){
+  const svg = document.getElementById('sankey');
+  const W=760,H=470, x0=40, nodeW=14, x1=330, x2=560, gap=6, top=10, avail=H-top*2-gap*9;
+  document.getElementById('skTitle').textContent = `Gasto de las AAPP, ${yearLbl}: ${fmt(total)} M€`;
+  document.getElementById('skHint').innerHTML = open ? `<button class="back" id="back">Volver a todas las funciones</button>` : 'Pulsa una función para ver sus grupos';
+  const sc = avail/total;
+  let y=top, ty=top, html='';
+  const ribs=[];
+  for(const d of bandOrder){
+    const h=d.value*sc, dim = open && open!==d.code;
+    // cinta total → división
+    const p=`M${x0+nodeW} ${ty} C${(x0+x1)/2} ${ty},${(x0+x1)/2} ${y},${x1} ${y} L${x1} ${y+h} C${(x0+x1)/2} ${y+h},${(x0+x1)/2} ${ty+h},${x0+nodeW} ${ty+h}Z`;
+    html+=`<path class="rib" d="${p}" fill="${col(d.code)}" opacity="${dim?.12:.42}"/>`;
+    ribs.push({code:d.code, path:`M${x0+nodeW} ${ty+h/2} C${(x0+x1)/2} ${ty+h/2},${(x0+x1)/2} ${y+h/2},${x1} ${y+h/2}`, h});
+    html+=`<g class="node" tabindex="0" role="button" aria-label="${d.es}: ${fmt(d.value)} M€, ${fmt(d.share*100,1)} %" data-code="${d.code}">
+      <rect x="${x1}" y="${y}" width="${nodeW}" height="${Math.max(h,1)}" fill="${col(d.code)}" opacity="${dim?.3:1}"/>
+      <rect x="${x1-4}" y="${y-2}" width="${open?nodeW+8:200}" height="${Math.max(h,14)+4}" fill="transparent"/>
+      ${open?'':`<text x="${x1+nodeW+8}" y="${y+Math.max(h,12)/2+4}">${SHORT[d.code]} <tspan class="v">${fmt(d.value/1000,1)} mil M€ · ${fmt(d.share*100,1)} %</tspan></text>`}
+    </g>`;
+    if(open===d.code){
+      // grupos
+      const gs=[...d.groups].filter(g=>g.value>0).sort((a,b)=>b.value-a.value);
+      const big=gs.filter(g=>g.value/d.value>=.02), small=gs.filter(g=>g.value/d.value<.02);
+      if(small.length) big.push({code:'otros', es:`Otros (${small.length})`, value:small.reduce((s,g)=>s+g.value,0)});
+      const gsc=(H-top*2-gap*(big.length-1))/d.value; let gy=top, sy=y;
+      big.forEach((g,i)=>{ const gh=g.value*gsc, sh=g.value*sc;
+        const shade = `color-mix(in srgb, ${col(d.code)} ${100-i*9}%, var(--paper))`;
+        html+=`<path class="rib" d="M${x1+nodeW} ${sy} C${(x1+x2)/2} ${sy},${(x1+x2)/2} ${gy},${x2} ${gy} L${x2} ${gy+gh} C${(x1+x2)/2} ${gy+gh},${(x1+x2)/2} ${sy+sh},${x1+nodeW} ${sy+sh}Z" fill="${shade}" opacity=".55"/>`;
+        html+=`<rect x="${x2}" y="${gy}" width="${nodeW}" height="${gh}" fill="${shade}"/>`;
+        html+=`<text x="${x2+nodeW+8}" y="${gy+gh/2+4}">${g.es.length>30?g.es.slice(0,29)+'…':g.es} <tspan class="v">${fmt(100*g.value/d.value,0)} %</tspan></text>`;
+        gy+=gh+gap; sy+=sh; });
+      html+=`<text x="${x1}" y="${y-8}" style="font-weight:600">${SHORT[d.code]} · ${fmt(d.value)} M€</text>`;
+    }
+    y+=h+gap; ty+=h;
+  }
+  html=`<rect x="${x0}" y="${top}" width="${nodeW}" height="${ty-top}" fill="var(--ink)"/>
+        <text x="${x0-6}" y="${top+(ty-top)/2}" text-anchor="end" transform="rotate(-90 ${x0-14} ${top+(ty-top)/2})" style="font-weight:600">Total</text>` + html;
+  // partículas
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce){
+    for(const r of ribs){ if(open && open!==r.code) continue;
+      const n=Math.max(1,Math.round(r.h/14));
+      for(let i=0;i<n;i++){ const dur=(2.2+((i*37)%10)/10).toFixed(2), off=(-(i/n)*dur).toFixed(2), dy=((i%3)-1)*Math.min(r.h*.3,8);
+        html+=`<circle r="1.8" fill="${col(r.code)}" transform="translate(0 ${dy})"><animateMotion dur="${dur}s" begin="${off}s" repeatCount="indefinite" path="${r.path}"/></circle>`; }
+    }
+  }
+  svg.innerHTML=html;
+  svg.querySelectorAll('.node').forEach(n=>{
+    const go=()=>{ open = open===n.dataset.code?null:n.dataset.code; renderSankey(); };
+    n.addEventListener('click',go); n.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+  });
+  const b=document.getElementById('back'); if(b) b.onclick=()=>{open=null;renderSankey();};
+}
+
+/* ---------- móvil: cada 100 € ---------- */
+function renderHundred(){
+  document.getElementById('hSub').textContent = `${yearLbl}. Toca una función para ver sus grupos.`;
+  document.getElementById('strip').innerHTML = bandOrder.map(d=>`<span style="flex:${d.share};background:${col(d.code)}"></span>`).join('');
+  document.getElementById('rows').innerHTML = bandOrder.map(d=>{
+    const gs=[...d.groups].filter(g=>g.value>0).sort((a,b)=>b.value-a.value);
+    return `<li><button class="row" aria-expanded="false"><span style="color:${col(d.code)}">${icon(d.code)}</span><span class="name">${SHORT[d.code]}</span><span class="eur">${fmt(d.share*100,2)} €</span>
+      <span class="meter"><i style="width:${(d.share/bandOrder[0].share*100).toFixed(1)}%;background:${col(d.code)}"></i></span></button>
+      <ul class="sub-rows">${gs.map(g=>`<li><span>${g.es}</span><span>${fmt(100*g.value/total,2)} €</span></li>`).join('')}</ul></li>`;
+  }).join('');
+  document.querySelectorAll('#rows .row').forEach(b=>b.addEventListener('click',()=>{
+    const li=b.parentElement, o=li.classList.toggle('open'); b.setAttribute('aria-expanded',o);
+  }));
+}
+
+/* ---------- controles ---------- */
+function setPair(k){ document.documentElement.dataset.pair=k;
+  document.querySelectorAll('[data-pair]').forEach(b=>{ if(b.tagName==='BUTTON') b.setAttribute('aria-pressed', b.dataset.pair===k); }); }
+function setTheme(t){ document.documentElement.dataset.theme=t;
+  document.querySelectorAll('#themeSeg button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.theme===t)); }
+document.querySelectorAll('#pairSeg button, .pair').forEach(b=>b.addEventListener('click',()=>setPair(b.dataset.pair)));
+document.querySelectorAll('#themeSeg button').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.theme)));
+setPair(document.documentElement.dataset.pair);
+setTheme(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+renderHero(); renderSankey(); renderHundred();
+document.getElementById('skFoot').textContent = `Datos reales: IGAE, gasto de las Administraciones Públicas por funciones (COFOG), ${yearLbl}, actualización ${'28/11/2025'}. Euros de 2025 con el deflactor del PIB (Eurostat). Página de trabajo, no publicada.`;
+</script>
+</body>
+</html>

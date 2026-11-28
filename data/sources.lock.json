@@ -1,0 +1,143 @@
+{
+  "generated_at": "2026-11-28T12:28:49+00:00",
+  "eurostat": {
+    "gov_10a_exp": {
+      "table": "gov_10a_exp",
+      "key": "A.MIO_NAC+MIO_EUR+PC_GDP.S13..TE.",
+      "description": "Gasto de las AAPP por funciones (COFOG)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/gov_10a_exp/A.MIO_NAC+MIO_EUR+PC_GDP.S13..TE.?format=TSV&compressed=true&startPeriod=1995",
+      "file": "data/raw/eurostat/gov_10a_exp.tsv.gz",
+      "bytes": 441495,
+      "updated": "2026-10-21T23:00:00+0200"
+    },
+    "gov_10a_main": {
+      "table": "gov_10a_main",
+      "key": "A.MIO_NAC+MIO_EUR+PC_GDP.S13.TE.",
+      "description": "Gasto total de las AAPP (control)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/gov_10a_main/A.MIO_NAC+MIO_EUR+PC_GDP.S13.TE.?format=TSV&compressed=true&startPeriod=1995",
+      "file": "data/raw/eurostat/gov_10a_main.tsv.gz",
+      "bytes": 8953,
+      "updated": "2026-10-21T11:00:00+0200"
+    },
+    "nama_10_gdp": {
+      "table": "nama_10_gdp",
+      "key": "A.CP_MNAC+CP_MEUR+PD20_NAC+PD20_EUR.B1GQ.",
+      "description": "PIB a precios corrientes y deflactor (2020=100)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/nama_10_gdp/A.CP_MNAC+CP_MEUR+PD20_NAC+PD20_EUR.B1GQ.?format=TSV&compressed=true&startPeriod=1995",
+      "file": "data/raw/eurostat/nama_10_gdp.tsv.gz",
+      "bytes": 16442,
+      "updated": "2026-11-27T23:00:00+0100"
+    },
+    "nama_10_pe": {
+      "table": "nama_10_pe",
+      "key": "A.THS_PER.POP_NC.",
+      "description": "Población media anual (cuentas nacionales)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/nama_10_pe/A.THS_PER.POP_NC.?format=TSV&compressed=true&startPeriod=1995",
+      "file": "data/raw/eurostat/nama_10_pe.tsv.gz",
+      "bytes": 5704,
+      "updated": "2026-11-27T23:00:00+0100"
+    },
+    "nama_10_pc": {
+      "table": "nama_10_pc",
+      "key": "A.CP_PPS_EU27_2020_HAB.B1GQ.",
+      "description": "PIB por habitante en PPS",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/nama_10_pc/A.CP_PPS_EU27_2020_HAB.B1GQ.?format=TSV&compressed=true&startPeriod=1995",
+      "file": "data/raw/eurostat/nama_10_pc.tsv.gz",
+      "bytes": 5081,
+      "updated": "2026-11-27T23:00:00+0100"
+    },
+    "prc_ppp_ind_1": {
+      "table": "prc_ppp_ind_1",
+      "key": "A.PPP_EU27_2020.GDP.",
+      "description": "Paridades de poder de compra del PIB (UE27=1)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/prc_ppp_ind_1/A.PPP_EU27_2020.GDP.?format=TSV&compressed=true&startPeriod=1995",
+      "file": "data/raw/eurostat/prc_ppp_ind_1.tsv.gz",
+      "bytes": 5414,
+      "updated": "2026-07-09T23:00:00+0200"
+    },
+    "demo_pjanind": {
+      "table": "demo_pjanind",
+      "key": "A.PC_Y65_MAX+PC_Y80_MAX+PC_Y0_17+OLDDEP1.",
+      "description": "Indicadores de estructura de población (1 de enero)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/demo_pjanind/A.PC_Y65_MAX+PC_Y80_MAX+PC_Y0_17+OLDDEP1.?format=TSV&compressed=true&startPeriod=1995",
+      "file": "data/raw/eurostat/demo_pjanind.tsv.gz",
+      "bytes": 8366,
+      "updated": "2026-11-26T11:00:00+0100"
+    },
+    "demo_find": {
+      "table": "demo_find",
+      "key": "A.TOTFERRT.",
+      "description": "Tasa de fecundidad",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/demo_find/A.TOTFERRT.?format=TSV&compressed=true&startPeriod=1995",
+      "file": "data/raw/eurostat/demo_find.tsv.gz",
+      "bytes": 2326,
+      "updated": "2026-11-26T11:00:00+0100"
+    },
+    "une_rt_a": {
+      "table": "une_rt_a",
+      "key": "A.Y15-74.PC_ACT.T.",
+      "description": "Tasa de paro 15-74",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/une_rt_a/A.Y15-74.PC_ACT.T.?format=TSV&compressed=true&startPeriod=1995",
+      "file": "data/raw/eurostat/une_rt_a.tsv.gz",
+      "bytes": 1376,
+      "updated": "2026-11-06T23:00:00+0100"
+    },
+    "hlth_sha11_hf": {
+      "table": "hlth_sha11_hf",
+      "key": "A.PC_CHE.HF1+HF2+HF3.",
+      "description": "Gasto sanitario corriente por régimen de financiación",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/hlth_sha11_hf/A.PC_CHE.HF1+HF2+HF3.?format=TSV&compressed=true&startPeriod=1995",
+      "file": "data/raw/eurostat/hlth_sha11_hf.tsv.gz",
+      "bytes": 5719,
+      "updated": "2026-11-04T23:00:00+0100"
+    },
+    "gov_10dd_edpt1": {
+      "table": "gov_10dd_edpt1",
+      "key": "A.PC_GDP.S13.GD.",
+      "description": "Deuda pública (% PIB)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/gov_10dd_edpt1/A.PC_GDP.S13.GD.?format=TSV&compressed=true&startPeriod=1995",
+      "file": "data/raw/eurostat/gov_10dd_edpt1.tsv.gz",
+      "bytes": 2296,
+      "updated": "2026-10-21T11:00:00+0200"
+    },
+    "ilc_lvho02": {
+      "table": "ilc_lvho02",
+      "key": "A.TOTAL.TOTAL.OWN.PC.",
+      "description": "Propiedad de la vivienda",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ilc_lvho02/A.TOTAL.TOTAL.OWN.PC.?format=TSV&compressed=true&startPeriod=1995",
+      "file": "data/raw/eurostat/ilc_lvho02.tsv.gz",
+      "bytes": 1947,
+      "updated": "2026-10-20T23:00:00+0200"
+    },
+    "ilc_lvho07a": {
+      "table": "ilc_lvho07a",
+      "key": "A.PC.TOTAL.TOTAL.T.",
+      "description": "Tasa de sobrecarga por coste de la vivienda",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ilc_lvho07a/A.PC.TOTAL.TOTAL.T.?format=TSV&compressed=true&startPeriod=1995",
+      "file": "data/raw/eurostat/ilc_lvho07a.tsv.gz",
+      "bytes": 1845,
+      "updated": "2026-10-29T23:00:00+0100"
+    },
+    "demo_r_d3dens": {
+      "table": "demo_r_d3dens",
+      "key": "A.PER_KM2.",
+      "description": "Densidad de población",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/demo_r_d3dens/A.PER_KM2.?format=TSV&compressed=true&startPeriod=1995",
+      "file": "data/raw/eurostat/demo_r_d3dens.tsv.gz",
+      "bytes": 114109,
+      "updated": "2026-02-25T23:00:00+0100"
+    },
+    "cofog99_labels_en": {
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/codelist/ESTAT/COFOG99/latest?format=TSV&lang=en",
+      "file": "data/raw/eurostat/cofog99_en.tsv"
+    }
+  },
+  "igae": {
+    "COFOG_A_AAPP.xlsx": {
+      "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadNacional/Publicaciones/Documents/AAPP_A/COFOG_A_AAPP.xlsx",
+      "page": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadNacional/Publicaciones/Paginas/iacogofseries.aspx",
+      "file": "data/raw/igae/COFOG_A_AAPP.xlsx",
+      "bytes": 530015
+    }
+  }
+}
