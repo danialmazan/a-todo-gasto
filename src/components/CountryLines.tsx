@@ -7,6 +7,8 @@ import { useWidth } from "../lib/hooks";
 import { Tip, ValueAxis, YearAxis, axisFmt, linear, niceMax, niceTicks, useYearHover } from "./charts";
 import { geoName } from "./Geo";
 import { fmtEu } from "./Ranking";
+import { ChartActions } from "./ChartActions";
+
 
 export type LineMetric = EuMetric | "diff";
 
@@ -48,7 +50,7 @@ export function CountryLines({ s, geos, code, metric, base, countries, onRemove 
   const unit = metric === "diff" ? t.c.difEsUeDesc : metric === "index" ? t.b.indiceDesc(base) : metric === "pps_pc" ? "PPS" : metric === "pct_gdp" ? (lang === "es" ? "% del PIB" : "% of GDP") : (lang === "es" ? "% del gasto total" : "% of total spending");
 
   return (
-    <div className="traj" ref={ref}>
+    <div className="traj" ref={ref} data-chart="paises">
       <svg viewBox={`0 0 ${W} ${H}`} className="chart-svg" role="img" aria-label={`${t.c.c2} (${unit})`} tabIndex={0} onKeyDown={onKey}>
         <ValueAxis y={y} x0={m.l} x1={W - m.r} ticks={ticks} fmt={metric === "index" || metric === "diff" ? (v) => num(v, lang) : axisFmt(metric, lang)} />
         {(metric === "index" || metric === "diff") && <line x1={m.l} x2={W - m.r} y1={y(metric === "index" ? 100 : 0)} y2={y(metric === "index" ? 100 : 0)} className="ref100" />}
@@ -87,6 +89,8 @@ export function CountryLines({ s, geos, code, metric, base, countries, onRemove 
           ))}
         </ul>
       )}
+      <ChartActions file="paises" meta={{ title: t.c.c2, subtitle: unit, source: t.share.srcEu, section: "europa" }}
+        csv={() => [[t.b.anio, ...shown.map((g) => (metric === "diff" ? t.c.difEsUe : geoName(geos, g, lang)))], ...years.map((yy) => [yy, ...shown.map((g) => val(g, yy))])]} />
     </div>
   );
 }

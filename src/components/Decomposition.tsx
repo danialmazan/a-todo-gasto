@@ -1,13 +1,14 @@
 import { useMemo } from "react";
 import type { Category } from "../data";
 import { useLang, useT } from "../i18n";
-import { DIVISIONS, colorVar, shortName } from "../lib/cofog";
+import { DIVISIONS, ICON_PATHS, colorVar, shortName, type DivisionCode } from "../lib/cofog";
 import { decompose } from "../lib/change";
 import { eurM, num, pct, pp, signed } from "../lib/format";
 import { useWidth } from "../lib/hooks";
 import type { MetricId, SpainSeries } from "../lib/metrics";
 import { linear } from "./charts";
-import { CatIcon } from "./ui";
+import { ChartActions } from "./ChartActions";
+
 
 export type DecoMetric = Extract<MetricId, "real" | "nominal" | "pct_gdp">;
 export type DecoView = "contrib" | "abs" | "rel";
@@ -68,7 +69,7 @@ export function Decomposition({ s, cats, from, to, metric, view }: {
   };
 
   return (
-    <div className="deco" ref={ref}>
+    <div className="deco" ref={ref} data-chart="cambio">
       <p className="deco-sum">{summary}</p>
       <svg viewBox={`0 0 ${W} ${H}`} className="chart-svg deco-svg" role="img" aria-label={summary}>
         <line x1={zero} x2={zero} y1={0} y2={H - 8} className="zero-line" />
@@ -76,9 +77,18 @@ export function Decomposition({ s, cats, from, to, metric, view }: {
           const yy = i * rowH, v = barVal(row);
           return (
             <g key={row.code}>
-              <foreignObject x={0} y={yy} width={nameW - 8} height={rowH}>
-                <div className="deco-name"><span style={{ color: colorVar(row.code) }}><CatIcon code={row.code} /></span><span>{label(row.code)}</span></div>
-              </foreignObject>
+              {/* Texto SVG (no foreignObject) para que la imagen exportada no quede «contaminada». */}
+              <g transform={`translate(0 ${yy + rowH / 2 - 8})`} style={{ color: colorVar(row.code) }}>
+                <path d={ICON_PATHS[row.code as DivisionCode]} transform="scale(0.8)" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+              </g>
+              {(() => {
+                const lines = wrapName(label(row.code), Math.floor((nameW - 30) / 7));
+                return (
+                  <text className="deco-name" x={22} y={yy + rowH / 2 + 4.5 - (lines.length - 1) * 7}>
+                    {lines.map((ln, k) => <tspan key={k} x={22} dy={k ? 14 : 0}>{ln}</tspan>)}
+                  </text>
+                );
+              })()}
               {bar(v, yy, colorVar(row.code), row.code)}
               <text x={x1 + 8} y={yy + rowH / 2 + 4.5}
                 className={`deco-v${v < 0 ? " neg" : ""}`}>{fmtBar(row)}</text>
@@ -121,6 +131,20 @@ export function Decomposition({ s, cats, from, to, metric, view }: {
           </table>
         </div>
       </details>
+      <ChartActions file="cambio" table={false} meta={{ title: summary, subtitle: `${t.b.desde} ${from} · ${t.b.hasta} ${to}`, source: t.share.srcEs, section: "cambio" }}
+        csv={() => [["cofog", t.b.anio + " " + from, t.b.anio + " " + to, t.b.vCambio, t.b.vRel, t.b.vContrib + " (p.p.)", "% " + t.b.vCambio.toLowerCase()],
+          ...rows.map((row) => [label(row.code), row.start, row.end, row.delta, row.rel, row.pp, row.shareOfChange]),
+          [t.b.total, r.totalStart, r.totalEnd, r.delta, r.rel, r.rel, r.nearZero ? null : 100]]} />
     </div>
   );
+}
+
+/** Parte un nombre en, como mucho, dos líneas de `max` caracteres. */
+function wrapName(name: string, max: number): string[] {
+  if (name.length <= max) return [name];
+  const words = name.split(" ");
+  let a = "";
+  while (words.length && (a + " " + words[0]).trim().length <= max) a = (a + " " + words.shift()).trim();
+  const b = words.join(" ");
+  return [a || name.slice(0, max), b.length > max ? b.slice(0, max - 1) + "…" : b].filter(Boolean);
 }

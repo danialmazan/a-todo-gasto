@@ -15,7 +15,9 @@
     "test": "vitest run && npm run test:py",
     "test:py": "python3 -I -c 'import sys,unittest;sys.path.insert(0,\".\");r=unittest.main(module=None,argv=[\"x\",\"discover\",\"-s\",\"pipeline/tests\",\"-t\",\".\"],exit=False);sys.exit(not r.result.wasSuccessful())'",
     "typecheck": "tsc --noEmit",
-    "flags": "node tools/copy-flags.mjs"
+    "flags": "node tools/copy-flags.mjs",
+    "social": "node tools/social.mjs",
+    "test:e2e": "npm run build && playwright test"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "5.3.0",
@@ -24,6 +26,8 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.65.0",
     "@types/node": "24.10.1",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",

@@ -5,6 +5,8 @@ import type { EuMetric, EuropeSeries } from "../lib/europe";
 import { Flag, geoName } from "./Geo";
 import { fmtDiff, fmtEu } from "./Ranking";
 import { CatIcon } from "./ui";
+import { ChartActions } from "./ChartActions";
+
 
 /** C3 · España frente a otro país (o la UE27): barras alineadas con escala común, ordenadas por diferencia. */
 export function PairBars({ s, geos, cats, partner, year, metric, onSelect, selectedCode }: {
@@ -40,6 +42,8 @@ export function PairBars({ s, geos, cats, partner, year, metric, onSelect, selec
           </li>
         ))}
       </ul>
+      <ChartActions file="comparacion" meta={{ title: t.c.c3, subtitle: String(year), source: t.share.srcEu, section: "europa" }}
+        csv={() => [["cofog", geoName(geos, "ES", lang), geoName(geos, partner, lang), t.c.diferencia], ...rows.map((r) => [label(r.c), r.es, r.p, r.es - r.p])]} />
     </div>
   );
 }

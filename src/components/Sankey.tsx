@@ -40,6 +40,15 @@ export function Sankey(p: SankeyProps) {
     return div !== focus.slice(0, 4);
   };
   const total = nodes[0];
+  // Etiquetas separadas al menos 14 px (las funciones pequeñas quedan muy juntas).
+  const labelY = new Map<string, number>();
+  {
+    const ls = nodes.slice(1).filter((n) => n.code.length === 4 || opened).map((n) => ({ code: n.code, y: n.y + Math.max(n.h, 1) / 2 }));
+    for (const grp of [ls.filter((l) => l.code.length === 4), ls.filter((l) => l.code.length !== 4)]) {
+      for (let i = 1; i < grp.length; i++) if (grp[i].y - grp[i - 1].y < 14) grp[i].y = grp[i - 1].y + 14;
+      grp.forEach((l) => labelY.set(l.code, l.y));
+    }
+  }
 
   return (
     <div className="sankey-wrap" ref={ref}>
@@ -74,7 +83,7 @@ export function Sankey(p: SankeyProps) {
           const name = n.code === "OTHERS" ? p.othersLabel(p.open?.code ?? "") : shortName(n.code, lang, p.labelOf(n.code));
           const showLabel = isGroup || !opened || n.code === p.open?.code;
           const sel = p.selected === n.code;
-          const ly = n.y + Math.max(n.h, 1) / 2;
+          const ly = labelY.get(n.code) ?? n.y + Math.max(n.h, 1) / 2;
           const clickable = n.code !== "OTHERS";
           const share = p.share(n.code);
           return (

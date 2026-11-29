@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Category, GeoInfo } from "../data";
 import { useLang, useT } from "../i18n";
 import { DIVISIONS, colorVar, shortName } from "../lib/cofog";
@@ -6,6 +6,35 @@ import { AGG, type EuMetric, type EuropeSeries } from "../lib/europe";
 import { Flag, geoName } from "./Geo";
 import { fmtDiff, fmtEu, type DiffRef } from "./Ranking";
 import { CatIcon } from "./ui";
+import { ChartActions } from "./ChartActions";
+
+
+
+/** Colores reales del tema (para mezclar y elegir el texto con contraste suficiente). */
+function useThemeHex(): Record<string, [number, number, number]> {
+  const read = () => {
+    const cs = getComputedStyle(document.documentElement);
+    // El canvas normaliza cualquier color CSS («#fff», «#FFFFFF», «rgb()») a «#rrggbb» (el CSS de producción va minificado).
+    const ctx = document.createElement("canvas").getContext("2d")!;
+    const hex = (v: string) => {
+      ctx.fillStyle = "#000"; ctx.fillStyle = cs.getPropertyValue(v).trim() || "#000";
+      const h = String(ctx.fillStyle).replace("#", "");
+      return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)) as [number, number, number];
+    };
+    return Object.fromEntries(["--panel", "--hm-more", "--hm-less", ...DIVISIONS.map((d) => `--c${d.slice(2)}`)].map((v) => [v, hex(v)]));
+  };
+  const [c, setC] = useState(read);
+  useEffect(() => {
+    const mo = new MutationObserver(() => setC(read()));
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => mo.disconnect();
+  }, []);
+  return c;
+}
+const mix = (a: number[], b: number[], k: number) => a.map((x, i) => Math.round(x * k + b[i] * (1 - k)));
+const lum = (c: number[]) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+/** Negro o blanco, el que dé más contraste con el fondo (≥ 4,5:1 en la práctica). */
+const textFor = (bg: number[]) => { const L = lum(bg); return (L + 0.05) / 0.05 >= 1.05 / (L + 0.05) ? "#000" : "#fff"; };
 
 /** C4 · Mapa de calor países × funciones. En modo «valor» el color se normaliza por columna (cada función
  *  tiene magnitudes muy distintas); en modo diferencia, escala divergente centrada en la referencia. */
@@ -25,23 +54,15 @@ export function Heatmap({ s, geos, cats, year, metric, diff, selected, selectedC
     const maxAbs = r == null ? 0 : Math.max(...vals.map((x) => Math.abs(x - r)), 1e-9);
     return [c, { min: Math.min(...vals), max: Math.max(...vals), maxAbs }];
   }));
-  const fill = (g: string, c: string) => {
+  const theme = useThemeHex();
+  const cellBg = (g: string, c: string): number[] | null => {
     const x = v(g, c);
-    if (x == null) return undefined;
+    if (x == null) return null;
     const st = colStats[c], r = ref(c);
-    if (r != null) {
-      const k = Math.round((100 * Math.abs(x - r)) / st.maxAbs);
-      return `color-mix(in srgb, ${x >= r ? "var(--hm-more)" : "var(--hm-less)"} ${Math.max(4, k)}%, var(--panel))`;
-    }
-    const k = Math.round((100 * (x - st.min)) / (st.max - st.min || 1));
-    return `color-mix(in srgb, ${colorVar(c)} ${Math.max(6, k)}%, var(--panel))`;
+    if (r != null) return mix(theme[x >= r ? "--hm-more" : "--hm-less"], theme["--panel"], Math.max(0.04, Math.abs(x - r) / st.maxAbs));
+    return mix(theme[`--c${c.slice(2)}`], theme["--panel"], Math.max(0.06, (x - st.min) / (st.max - st.min || 1)));
   };
-  const textOn = (g: string, c: string) => {
-    const x = v(g, c), st = colStats[c], r = ref(c);
-    if (x == null) return "";
-    const k = r != null ? Math.abs(x - r) / st.maxAbs : (x - st.min) / (st.max - st.min || 1);
-    return k > 0.62 ? " dark" : "";
-  };
+  const cellStyle = (g: string, c: string) => { const bg = cellBg(g, c); return bg ? { background: `rgb(${bg.join(",")})`, color: textFor(bg) } : undefined; };
   const label = (c: string) => shortName(c, lang, cats.find((x) => x.code === c)?.[lang] ?? c);
   const cell = (g: string, c: string) => {
     const x = v(g, c), r = ref(c);
@@ -77,7 +98,7 @@ export function Heatmap({ s, geos, cats, year, metric, diff, selected, selectedC
             <tr key={g} className={`${g === "ES" ? "es" : ""}${selected.includes(g) ? " sel" : ""}`}>
               <th scope="row"><Flag geo={geos.find((x) => x.code === g)} size={16} /> {geoName(geos, g, lang)}</th>
               {DIVISIONS.map((c) => (
-                <td key={c} className={`${selectedCode === c ? "col-sel" : ""}${textOn(g, c)}`} style={{ background: fill(g, c) }}>
+                <td key={c} className={selectedCode === c ? "col-sel" : undefined} style={cellStyle(g, c)}>
                   <button type="button" onClick={() => onCell(g, c)} aria-label={`${geoName(geos, g, lang)}, ${label(c)}: ${cell(g, c)}`}>{cell(g, c)}</button>
                 </td>
               ))}
@@ -85,6 +106,8 @@ export function Heatmap({ s, geos, cats, year, metric, diff, selected, selectedC
           ))}
         </tbody>
       </table>
+      <ChartActions file="mapa" table={false} meta={{ title: t.c.c4, subtitle: String(year), source: t.share.srcEu, section: "europa" }}
+        csv={() => [[t.c.pais, ...DIVISIONS.map(label)], ...[AGG, ...rows].map((g) => [geoName(geos, g, lang), ...DIVISIONS.map((c) => v(g, c))])]} />
     </div>
   );
 }

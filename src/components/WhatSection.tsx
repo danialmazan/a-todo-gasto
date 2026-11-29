@@ -7,9 +7,12 @@ import { useMedia, usePlayback, useReducedMotion, useTween } from "../lib/hooks"
 import { SpainSeries } from "../lib/metrics";
 import { groupSmall, type FlowItem } from "../lib/sankey";
 import { useParam } from "../lib/url";
+import { insightWhat } from "../lib/insights";
 import { CategoryCard } from "./CategoryCard";
 import { Hundred } from "./Hundred";
 import { Sankey } from "./Sankey";
+import { ChartActions } from "./ChartActions";
+import { METRICS } from "../lib/metrics";
 import { ProvisionalTag, Seg, YearControl } from "./ui";
 
 const VIEW_METRICS: ViewMetric[] = ["real", "pct_gdp", "real_pc", "c100"];
@@ -76,6 +79,7 @@ export function WhatSection({ data }: { data: CoreData }) {
   return (
     <section id="en-que" className="chapter" aria-labelledby="en-que-h">
       <h2 id="en-que-h" className="display">{t.sec["en-que"].titulo}</h2>
+      <p className="insight" aria-live="polite">{insightWhat(s, data.meta.categories, year, lang)}</p>
       <p className="lede">{wide ? t.a.intro : t.a.introMovil}</p>
       <div className="controls">
         <YearControl years={s.years} year={year} onChange={setYear} playing={playing} onToggle={togglePlay} />
@@ -83,7 +87,7 @@ export function WhatSection({ data }: { data: CoreData }) {
           options={VIEW_METRICS.map((m) => ({ id: m, label: t.m[m].short, title: t.m[m].desc(base) }))} />
       </div>
       <div className="a-grid">
-        <figure className="chart">
+        <figure className="chart" data-chart="en-que">
           <figcaption className="chart-title">{title} {s.isProvisional(year) && <ProvisionalTag />}</figcaption>
           {wide ? (
             <Sankey items={items} open={open ? { code: open, groups: openGroups } : null} scale={tw[0]}
@@ -94,6 +98,8 @@ export function WhatSection({ data }: { data: CoreData }) {
               metric={metric} valueOf={valueOf} share={share} labelOf={(c) => labels[c] ?? c} othersLabel={othersLabel}
               selected={cat || null} open={open} onSelect={select} />
           )}
+          <ChartActions file="en-que" meta={{ title, subtitle: `${t.m[metric].label}${cat ? ` · ${labels[cat] ?? cat}` : ""}`, source: t.share.srcEs, section: "en-que" }}
+            csv={() => [["cofog", lang === "es" ? "función" : "function", ...METRICS], ...data.meta.categories.filter((c) => s.nominal(c.code, year) != null).map((c) => [c.code, c[lang], ...METRICS.map((m) => s.value(c.code, year, m))])]} />
           <p className="note">{metric === "real" ? t.a.escala.real(base) : t.a.escala[metric === "c100" ? "c100" : metric === "pct_gdp" ? "pct_gdp" : "real_pc"]} {t.m[metric].desc(base)}</p>
         </figure>
         <CategoryCard code={cat || "TOTAL"} year={year} s={s} meta={data.meta} onClose={cat ? () => setCat("") : undefined} />

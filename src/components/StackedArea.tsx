@@ -7,6 +7,8 @@ import { useWidth } from "../lib/hooks";
 import type { MetricId, SpainSeries } from "../lib/metrics";
 import { ContextLayer, Tip, ctxTop, ValueAxis, YearAxis, axisFmt, linear, niceMax, niceTicks, useYearHover, type ContextShow } from "./charts";
 import { CatIcon } from "./ui";
+import { ChartActions } from "./ChartActions";
+
 
 /** Tono de un grupo dentro del color de su división (del más intenso al más claro). */
 export const groupShade = (code: string, i: number) => `color-mix(in srgb, ${colorVar(code)} ${100 - i * 11}%, var(--bg))`;
@@ -59,7 +61,7 @@ export function StackedArea({ s, cats, metric, expanded, hidden, onToggleHidden,
   const title = `${t.b.b1} (${unit})`;
 
   return (
-    <div className="stacked" ref={ref}>
+    <div className="stacked" ref={ref} data-chart="composicion">
       <svg viewBox={`0 0 ${W} ${H}`} className="chart-svg" role="img" aria-label={title} tabIndex={0} onKeyDown={onKey}>
         <ContextLayer x={x} top={m.t} bottom={H - m.b} show={ctx} years={[years[0], years[years.length - 1]]} />
         <ValueAxis y={y} x0={m.l} x1={W - m.r} ticks={ticks} fmt={axisFmt(metric, lang)} />
@@ -94,6 +96,10 @@ export function StackedArea({ s, cats, metric, expanded, hidden, onToggleHidden,
         })}
         {hidden.length > 0 && <button type="button" className="chip link" onClick={onShowAll}>{t.b.mostrarTodas} ({t.b.ocultas(hidden.length)})</button>}
       </div>
+      <ChartActions file="composicion"
+        meta={{ title: `${t.b.b1}${expanded ? `: ${label(expanded)}` : ""}`, subtitle: unit, source: t.share.srcEs, section: "cambio",
+          legend: [...visible].reverse().map((c) => ({ label: label(c), color: color(c) })) }}
+        csv={() => [[t.b.anio, ...visible.map(label), t.b.total], ...stacks.map((d) => [d.y, ...visible.map((c) => s.value(c, d.y, metric)), d.total])]} />
     </div>
   );
 }

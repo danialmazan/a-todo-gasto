@@ -166,3 +166,7 @@ Referencia original (fase 2): **página de bocetos estática** con 2–3 variant
 - No crear repositorio en GitHub, no desplegar, no publicar nada externamente, no modificar otros proyectos sin autorización explícita.
 - No inventar ni interpolar datos. Cada cifra mostrada debe poder trazarse a una fuente oficial descargada.
 - Neutralidad política: descripciones, no juicios; correlaciones, no causas; más gasto ≠ mejores servicios.
+
+## 9. Estado (2026-11-29)
+
+Fases 0–8 implementadas en local (sin publicar). Pendiente de revisión por Daniel: definiciones de las funciones (`src/lib/cofog.ts`) y advertencias (`src/lib/caveats.ts`). Actualizar datos cuando IGAE publique 2025P (`npm run data:refresh`). Extensiones sin hacer: B3, treemap, Sankeys lado a lado, D2, CCAA, legislatura como periodo.

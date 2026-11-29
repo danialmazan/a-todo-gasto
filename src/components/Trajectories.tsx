@@ -7,6 +7,7 @@ import { num } from "../lib/format";
 import { useWidth } from "../lib/hooks";
 import type { MetricId, SpainSeries } from "../lib/metrics";
 import { ContextLayer, Tip, ctxTop, ValueAxis, YearAxis, axisFmt, linear, niceMax, niceTicks, useYearHover, type ContextShow } from "./charts";
+import { ChartActions } from "./ChartActions";
 
 export type TrajMetric = MetricId | "index";
 
@@ -58,7 +59,7 @@ export function Trajectories({ s, cats, codes, metric, base, ctx, unit, onRemove
   const lastFirm = years.filter((yy) => !s.isProvisional(yy)).pop()!;
 
   return (
-    <div className="traj" ref={ref}>
+    <div className="traj" ref={ref} data-chart="trayectorias">
       <svg viewBox={`0 0 ${W} ${H}`} className="chart-svg" role="img" aria-label={`${t.b.b2} (${unit})`} tabIndex={0} onKeyDown={onKey}>
         <ContextLayer x={x} top={m.t} bottom={H - m.b} show={ctx} years={[years[0], years[years.length - 1]]} />
         <ValueAxis y={y} x0={m.l} x1={W - m.r} ticks={ticks} fmt={metric === "index" ? (v) => num(v, lang) : axisFmt(metric, lang)} />
@@ -98,6 +99,8 @@ export function Trajectories({ s, cats, codes, metric, base, ctx, unit, onRemove
           </li>
         ))}
       </ul>
+      <ChartActions file="trayectorias" meta={{ title: t.b.b2, subtitle: unit, source: t.share.srcEs, section: "cambio" }}
+        csv={() => [[t.b.anio, ...codes.map(label)], ...years.map((yy) => [yy, ...codes.map((c) => val(c, yy))])]} />
     </div>
   );
 }

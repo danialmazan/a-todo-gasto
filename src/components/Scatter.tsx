@@ -9,6 +9,8 @@ import { useWidth } from "../lib/hooks";
 import { Tip, ValueAxis, linear, niceMax, niceTicks } from "./charts";
 import { geoName } from "./Geo";
 import { fmtEu } from "./Ranking";
+import { ChartActions } from "./ChartActions";
+
 
 export type ScatterMetric = "pct_gdp" | "pps_pc";
 
@@ -65,8 +67,8 @@ export function Scatter({ s, ctx, geos, code, ind, year, years, metric, sized, t
   const fmtY = (v: number) => fmtEu(v, metric, lang);
 
   return (
-    <div className="scatter" ref={ref} style={{ ["--cat" as string]: colorVar(code) }}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="chart-svg" role="img" aria-label={`${yLabel} / ${xLabel}, ${year}`}>
+    <div className="scatter" ref={ref} data-chart="contexto" style={{ ["--cat" as string]: colorVar(code) }}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="chart-svg" role="group" aria-label={`${yLabel} / ${xLabel}, ${year}`}>
         <ValueAxis y={y} x0={m.l} x1={W - m.r} ticks={yt} fmt={(v) => (metric === "pct_gdp" ? `${num(v, lang, v % 1 ? 1 : 0)}${lang === "es" ? " %" : "%"}` : num(v, lang))} />
         <g className="axis x" aria-hidden="true">
           <line x1={m.l} x2={W - m.r} y1={H - m.b} y2={H - m.b} />
@@ -110,6 +112,8 @@ export function Scatter({ s, ctx, geos, code, ind, year, years, metric, sized, t
       </svg>
       {fit && <p className="note">{t.d.tendencia(num(fit.r2, lang, 2), fit.n)}</p>}
       {missing.length > 0 && <p className="note">{t.c.sinDato(missing.map((g) => geoName(geos, g, lang)).join(", "))}</p>}
+      <ChartActions file="contexto" meta={{ title: `${yLabel} / ${xLabel}`, subtitle: String(year), source: t.share.srcCtx, section: "contexto" }}
+        csv={() => [[t.c.pais, xLabel, yLabel, lang === "es" ? "Población" : "Population"], ...ok.map((p) => [geoName(geos, p.g, lang), p.x, p.y, pop(p.g, year)])]} />
     </div>
   );
 }

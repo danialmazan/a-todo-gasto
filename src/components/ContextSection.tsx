@@ -8,6 +8,7 @@ import { PAIRINGS, unitOf } from "../lib/context";
 import { AGG, EuropeSeries } from "../lib/europe";
 import { usePlayback } from "../lib/hooks";
 import { useParam } from "../lib/url";
+import { insightContext } from "../lib/insights";
 import { Scatter, type ScatterMetric } from "./Scatter";
 import { Seg, YearControl } from "./ui";
 
@@ -115,6 +116,7 @@ export function ContextSection({ data }: { data: CoreData }) {
           <label className="check"><input type="checkbox" checked={sizedStr === "1"} onChange={(e) => setSized(e.target.checked ? "1" : "0")} /> {t.d.tamano}</label>
           <label className="check"><input type="checkbox" checked={trendStr === "1"} onChange={(e) => setTrend(e.target.checked ? "1" : "0")} /> {t.d.verTendencia}</label>
         </div>
+        {years.length > 0 && <p className="insight" aria-live="polite">{insightContext(s, ctx, cats, code, ind, year, lang)}</p>}
         {years.length === 0 ? <p className="note">{t.c.sinDato(label(code))}</p> : (
           <Scatter s={s} ctx={ctx} geos={meta.geos} code={code} ind={ind} year={year} years={years} metric={metric}
             sized={sizedStr === "1"} trend={trendStr === "1"} trails={trails} xLabel={xLabel} yLabel={yLabel} onToggle={toggleTrail} />

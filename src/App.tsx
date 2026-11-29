@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useCore } from "./data";
-import { LangCtx, SECTION_IDS, useT, type Lang } from "./i18n";
+import { LangCtx, useT, type Lang } from "./i18n";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { Opening } from "./components/Opening";
@@ -8,6 +8,7 @@ import { WhatSection } from "./components/WhatSection";
 import { ChangeSection } from "./components/ChangeSection";
 import { EuropeSection } from "./components/EuropeSection";
 import { ContextSection } from "./components/ContextSection";
+import { MethodSection } from "./components/MethodSection";
 
 export function App({ lang }: { lang: Lang }) {
   return (
@@ -38,12 +39,7 @@ function Shell({ lang }: { lang: Lang }) {
         {data && <ChangeSection data={data} />}
         {data && <EuropeSection data={data} />}
         {data && <ContextSection data={data} />}
-        {data && SECTION_IDS.filter((id) => id === "metodologia").map((id) => (
-          <section key={id} id={id} className="chapter" aria-labelledby={`${id}-h`}>
-            <h2 id={`${id}-h`} className="display">{t.sec[id].titulo}</h2>
-            <p className="soft">{t.enConstruccion}</p>
-          </section>
-        ))}
+        {data && <MethodSection data={data} />}
       </main>
       <Footer built={data?.meta.vintage.built} />
     </>

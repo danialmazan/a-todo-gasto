@@ -6,6 +6,7 @@ import { colorVar, divisionOf, shortName } from "../lib/cofog";
 import { AGG, EuropeSeries } from "../lib/europe";
 import { usePlayback } from "../lib/hooks";
 import { useParam } from "../lib/url";
+import { insightEurope } from "../lib/insights";
 import { CountryLines, type LineMetric } from "./CountryLines";
 import { geoName } from "./Geo";
 import { Heatmap } from "./Heatmap";
@@ -98,6 +99,7 @@ export function EuropeSection({ data }: { data: CoreData }) {
           <Seg label={t.a.metrica} value={metric} onChange={setMetric} options={mOpts} />
         </div>
         {isGroup && <p className="note">{t.c.gruposFaltan}</p>}
+        <p className="insight" aria-live="polite">{insightEurope(s, cats, meta.geos, code, year, lang)}</p>
 
         <div className="sub-block">
           <h3 className="sub-h">{t.c.c1}: {label(code)}, {yLabel}</h3>

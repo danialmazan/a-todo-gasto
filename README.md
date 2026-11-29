@@ -14,7 +14,11 @@ Node 24+.
 npm install
 npm run dev        # http://127.0.0.1:5173/a-todo-gasto/
 npm test           # Vitest + tests del pipeline
+npm run test:e2e   # build + Playwright con axe (usa el Chrome instalado)
 npm run build      # dist/ (ES en /, EN en /en/)
+npm run social     # public/social*.png y .local/catalogue/a-todo-gasto-lead.png (Chrome headless)
+npm run flags      # copia las banderas necesarias a public/flags
+npm run data       # pipeline de datos (equivale al comando de abajo)
 ```
 
 ## Datos

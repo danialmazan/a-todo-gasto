@@ -5,6 +5,8 @@ import { AGG, type EuMetric, type EuropeSeries } from "../lib/europe";
 import { fmtMetric } from "../lib/fmtMetric";
 import { num, pp } from "../lib/format";
 import { Flag, geoName } from "./Geo";
+import { ChartActions } from "./ChartActions";
+
 
 export type DiffRef = "none" | "ES" | typeof AGG;
 
@@ -62,6 +64,8 @@ export function Ranking({ s, geos, code, year, metric, diff, selected, onToggle 
         })}
       </div>
       {r.missing.length > 0 && <p className="note">{t.c.sinDato(r.missing.map((g) => geoName(geos, g, lang)).join(", "))}</p>}
+      <ChartActions file="ranking" meta={{ title: t.c.c1, subtitle: String(year), source: t.share.srcEu, section: "europa" }}
+        csv={() => [["#", t.c.pais, metric], ...r.ok.map((d, i) => [i + 1, geoName(geos, d.geo, lang), d.v]), ["", geoName(geos, AGG, lang), r.agg], ...r.missing.map((g) => ["", geoName(geos, g, lang), null])]} />
     </div>
   );
 }

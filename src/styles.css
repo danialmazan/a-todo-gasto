@@ -242,8 +242,7 @@ label.check input { accent-color: var(--ink); width: 16px; height: 16px; }
 .chip-x { font: inherit; font-size: 18px; line-height: 1; width: 30px; height: 30px; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
 .chip-x:hover { color: var(--ink); background: var(--seg-bg); }
 .deco-sum { font-size: 18px; font-weight: 600; margin: 4px 0 10px; max-width: 60ch; }
-.deco-name { display: flex; align-items: center; gap: 6px; height: 100%; font: 500 13px/1.15 var(--f-body); color: var(--ink); }
-.deco-name svg { width: 16px; height: 16px; flex: none; display: block; }
+.deco-name { font: 500 13px var(--f-body); fill: var(--ink); }
 .deco-v { font: 600 13px var(--f-body); fill: var(--ink); font-variant-numeric: tabular-nums; }
 .deco-v.neg { fill: var(--ink); }
 .deco-total { font: 700 14px var(--f-body); fill: var(--ink); }
@@ -316,9 +315,7 @@ tr.tot th, tr.tot td { font-weight: 700; }
 .heat tbody tr.es td { box-shadow: inset 0 2px 0 var(--ink), inset 0 -2px 0 var(--ink); }
 .heat tbody tr.sel th { font-weight: 700; }
 .heat tbody tr.agg th, .heat tbody tr.agg td { border-bottom: 2px dashed var(--ink); background: var(--panel); font-weight: 600; }
-.heat td button { all: unset; box-sizing: border-box; display: block; width: 100%; height: 28px; line-height: 28px; padding: 0 6px; cursor: pointer; font-variant-numeric: tabular-nums; color: var(--ink); }
-.heat td.dark button { color: #fff; }
-:root[data-theme="dark"] .heat td.dark button { color: #0F1630; }
+.heat td button { all: unset; box-sizing: border-box; display: block; width: 100%; height: 28px; line-height: 28px; padding: 0 6px; cursor: pointer; font-variant-numeric: tabular-nums; color: inherit; }
 .heat td button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 .heat td.col-sel { box-shadow: inset 2px 0 0 var(--ink), inset -2px 0 0 var(--ink); }
 .sticky-controls { position: sticky; top: var(--bar-h); z-index: 5; background: color-mix(in srgb, var(--bg) 94%, transparent); padding: 8px 0; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
@@ -340,6 +337,27 @@ tr.tot th, tr.tot td { font-weight: 700; }
 .caveats h3 { margin: 0 0 6px; font-size: 15px; }
 .caveats p { margin: 6px 0 0; }
 @media (prefers-reduced-motion: reduce) { .scatter .dot { transition: none; } }
+
+/* ---------- Compartir y descargar ---------- */
+.chart-actions { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 10px; }
+.chart-actions button { font: inherit; font-size: 13px; border: 1px solid var(--hair); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 5px 12px; min-height: 32px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.chart-actions button:hover { border-color: var(--ink); }
+.chart-actions button.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+.chart-actions button svg { width: 15px; height: 15px; }
+.chart-actions .flash { font-size: 13px; color: var(--muted); margin-left: 6px; }
+.chart-actions .table-details { flex-basis: 100%; }
+
+/* ---------- Insights ---------- */
+.insight { font-size: clamp(17px, 2vw, 19px); line-height: 1.5; max-width: 68ch; margin: 6px 0 18px; padding-left: 14px; border-left: 4px solid var(--cat, var(--ink)); }
+.insight:empty { display: none; }
+
+/* ---------- Metodología ---------- */
+.method .prose { max-width: 74ch; }
+.method h3 { font-size: 18px; margin: 28px 0 6px; }
+.method p, .method li { margin: 6px 0; }
+.method ul { padding-left: 20px; }
+.method a { text-underline-offset: 3px; }
+.downloads a { font-weight: 600; }
 
 /* ---------- Pie ---------- */
 .site-footer { border-top: 1px solid var(--hair); padding: 14px var(--gutter); font-size: 13px; color: var(--muted);

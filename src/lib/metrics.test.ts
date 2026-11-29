@@ -124,3 +124,39 @@ describe("ols", () => {
     expect(ols([{ x: 1, y: 1 }, { x: 2, y: 2 }])).toBeNull();
   });
 });
+
+import type { Context } from "../data";
+import { insightChange, insightContext, insightEurope, insightWhat } from "./insights";
+
+describe("insights", () => {
+  const meta = JSON.parse(readFileSync(new URL("../../public/data/meta.json", import.meta.url), "utf8")) as Meta;
+  const eu = JSON.parse(readFileSync(new URL("../../public/data/europe.json", import.meta.url), "utf8")) as Europe;
+  const ctx = JSON.parse(readFileSync(new URL("../../public/data/context.json", import.meta.url), "utf8")) as Context;
+  const s = new SpainSeries(spain);
+  const e = new EuropeSeries(eu, meta.geos);
+  const causal = /(debido a|porque|gracias a|culpa|because|due to|thanks to)/i;
+  const evaluative = /(mejor|peor|excesiv|insuficiente|despilfarr|better|worse|excessive|wasteful)/i;
+  it.each(["es", "en"] as const)("A, B, C and D produce neutral sentences in %s", (l) => {
+    const texts = [
+      insightWhat(s, meta.categories, 2024, l),
+      insightChange(s, meta.categories, 2019, 2024, "real", l),
+      insightChange(s, meta.categories, 2010, 2014, "real", l),
+      insightChange(s, meta.categories, 2019, 2024, "pct_gdp", l),
+      insightEurope(e, meta.categories, meta.geos, "TOTAL", 2024, l),
+      insightEurope(e, meta.categories, meta.geos, "GF07", 2024, l),
+      insightContext(e, ctx, meta.categories, "GF10", "pop65", 2024, l),
+    ];
+    for (const t of texts) {
+      expect(t.length).toBeGreaterThan(30);
+      expect(t).not.toMatch(causal);
+      expect(t).not.toMatch(evaluative);
+      expect(t).not.toMatch(/NaN|undefined|null/);
+    }
+  });
+  it("describes a falling total as a fall", () => {
+    expect(insightChange(s, meta.categories, 2010, 2014, "real", "es")).toMatch(/de la caída/);
+  });
+  it("uses percentage points for shares", () => {
+    expect(insightEurope(e, meta.categories, meta.geos, "TOTAL", 2024, "es")).toMatch(/p\.p\./);
+  });
+});
