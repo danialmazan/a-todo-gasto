@@ -324,6 +324,23 @@ tr.tot th, tr.tot td { font-weight: 700; }
 .sticky-controls { position: sticky; top: var(--bar-h); z-index: 5; background: color-mix(in srgb, var(--bg) 94%, transparent); padding: 8px 0; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 @media (max-width: 859px) { .sticky-controls { position: static; } }
 
+/* ---------- Sección D ---------- */
+.scatter .dot { cursor: pointer; transition: transform .6s cubic-bezier(.3,.8,.3,1); outline: none; }
+.scatter .dot circle { fill: color-mix(in srgb, var(--cat) 30%, var(--bg)); stroke: color-mix(in srgb, var(--cat) 70%, var(--bg)); stroke-width: 1.2; transition: r .4s; }
+.scatter .dot.sel circle { fill: color-mix(in srgb, var(--cat) 55%, var(--bg)); stroke: var(--ink); }
+.scatter .dot.es circle { fill: var(--cat); stroke: var(--ink); stroke-width: 2; }
+.scatter .dot.agg circle { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 3 2.5; }
+.scatter .dot:focus-visible circle { stroke: var(--focus); stroke-width: 3; }
+.scatter .dot-lbl { font: 500 11px var(--f-body); fill: var(--muted); pointer-events: none; }
+.scatter .dot.es .dot-lbl, .scatter .dot.agg .dot-lbl, .scatter .dot.sel .dot-lbl { fill: var(--ink); font-weight: 700; font-size: 12px; }
+.scatter .trend line { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.scatter .trail { fill: none; stroke: var(--muted); stroke-width: 1.2; opacity: .7; }
+.scatter .trail.es { stroke: var(--cat); stroke-width: 2; opacity: 1; }
+.caveats { margin-top: 20px; padding: 14px 18px; border-left: 4px solid var(--ink); background: var(--panel); border-radius: 0 10px 10px 0; max-width: 80ch; font-size: 15px; }
+.caveats h3 { margin: 0 0 6px; font-size: 15px; }
+.caveats p { margin: 6px 0 0; }
+@media (prefers-reduced-motion: reduce) { .scatter .dot { transition: none; } }
+
 /* ---------- Pie ---------- */
 .site-footer { border-top: 1px solid var(--hair); padding: 14px var(--gutter); font-size: 13px; color: var(--muted);
   display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: center; }

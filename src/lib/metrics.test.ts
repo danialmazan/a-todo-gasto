@@ -110,3 +110,17 @@ describe("europe series", () => {
     expect(s.commonYear("TOTAL")).toBe(meta.europe.reference_year);
   });
 });
+
+import { ols } from "./context";
+
+describe("ols", () => {
+  it("recovers a perfect line", () => {
+    const r = ols([1, 2, 3, 4, 5].map((x) => ({ x, y: 2 + 3 * x })))!;
+    expect(r.a).toBeCloseTo(2);
+    expect(r.b).toBeCloseTo(3);
+    expect(r.r2).toBeCloseTo(1);
+  });
+  it("refuses tiny samples", () => {
+    expect(ols([{ x: 1, y: 1 }, { x: 2, y: 2 }])).toBeNull();
+  });
+});

@@ -7,6 +7,7 @@ import { Opening } from "./components/Opening";
 import { WhatSection } from "./components/WhatSection";
 import { ChangeSection } from "./components/ChangeSection";
 import { EuropeSection } from "./components/EuropeSection";
+import { ContextSection } from "./components/ContextSection";
 
 export function App({ lang }: { lang: Lang }) {
   return (
@@ -36,7 +37,8 @@ function Shell({ lang }: { lang: Lang }) {
         {data && <WhatSection data={data} />}
         {data && <ChangeSection data={data} />}
         {data && <EuropeSection data={data} />}
-        {data && SECTION_IDS.filter((id) => id !== "en-que" && id !== "cambio" && id !== "europa").map((id) => (
+        {data && <ContextSection data={data} />}
+        {data && SECTION_IDS.filter((id) => id === "metodologia").map((id) => (
           <section key={id} id={id} className="chapter" aria-labelledby={`${id}-h`}>
             <h2 id={`${id}-h`} className="display">{t.sec[id].titulo}</h2>
             <p className="soft">{t.enConstruccion}</p>
