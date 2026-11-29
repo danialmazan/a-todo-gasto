@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 export function useMedia(query: string): boolean {
   const [m, setM] = useState(() => typeof matchMedia !== "undefined" && matchMedia(query).matches);
@@ -18,6 +18,8 @@ export const useReducedMotion = () => useMedia("(prefers-reduced-motion: reduce)
 export function useWidth<T extends HTMLElement>(): [React.RefObject<T | null>, number] {
   const ref = useRef<T>(null);
   const [w, setW] = useState(0);
+  // Medida síncrona antes del primer pintado (evita un fotograma a ancho por defecto).
+  useLayoutEffect(() => { const el = ref.current; if (el) setW(Math.round(el.getBoundingClientRect().width)); }, []);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;

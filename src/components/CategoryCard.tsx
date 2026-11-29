@@ -38,7 +38,7 @@ export function CategoryCard({ code, year, s, meta, onClose }: {
   const cat = meta.categories.find((c) => c.code === code);
   const official = cat ? cat[lang] : code;
   const div = divisionOf(code) as DivisionCode | null;
-  const isGroup = code.length > 4;
+  const isGroup = code.length === 6; // GFxxyy (TOTAL también tiene 5 letras)
   const name = code === "TOTAL" ? t.a.fichaTotal : shortName(code, lang, official);
   const info = div ? INFO[div] : null;
   const parentName = isGroup && div ? shortName(div, lang, meta.categories.find((c) => c.code === div)?.[lang] ?? div) : null;

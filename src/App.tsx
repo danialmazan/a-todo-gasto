@@ -5,6 +5,8 @@ import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { Opening } from "./components/Opening";
 import { WhatSection } from "./components/WhatSection";
+import { ChangeSection } from "./components/ChangeSection";
+import { EuropeSection } from "./components/EuropeSection";
 
 export function App({ lang }: { lang: Lang }) {
   return (
@@ -32,7 +34,9 @@ function Shell({ lang }: { lang: Lang }) {
         {error && <p className="status" role="alert">{t.error}</p>}
         {!data && !error && <p className="status">{t.cargando}</p>}
         {data && <WhatSection data={data} />}
-        {data && SECTION_IDS.filter((id) => id !== "en-que").map((id) => (
+        {data && <ChangeSection data={data} />}
+        {data && <EuropeSection data={data} />}
+        {data && SECTION_IDS.filter((id) => id !== "en-que" && id !== "cambio" && id !== "europa").map((id) => (
           <section key={id} id={id} className="chapter" aria-labelledby={`${id}-h`}>
             <h2 id={`${id}-h`} className="display">{t.sec[id].titulo}</h2>
             <p className="soft">{t.enConstruccion}</p>

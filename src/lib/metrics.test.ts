@@ -52,3 +52,61 @@ describe("sankey layout", () => {
     expect(groupSmall(g.slice(0, 3)).shown.map((d) => d.code)).toEqual(["x", "y", "z"]);
   });
 });
+
+import { decompose } from "./change";
+import { TRANSITION_YEARS, yearPos } from "./timeline";
+
+describe("change decomposition", () => {
+  it("handles opposite signs: contributions can exceed 100 % or be negative", () => {
+    const r = decompose({ a: 100, b: 100 }, { a: 130, b: 80 });
+    expect(r.delta).toBe(10);
+    expect(r.rows.find((x) => x.code === "a")!.shareOfChange).toBeCloseTo(300);
+    expect(r.rows.find((x) => x.code === "b")!.shareOfChange).toBeCloseTo(-200);
+    expect(r.rows.reduce((s, x) => s + x.shareOfChange!, 0)).toBeCloseTo(100);
+    expect(r.rows.reduce((s, x) => s + x.pp!, 0)).toBeCloseTo(r.rel!);
+  });
+  it("hides shares of change when the total barely moves", () => {
+    const r = decompose({ a: 100, b: 100 }, { a: 150, b: 51 });
+    expect(r.nearZero).toBe(true);
+    expect(r.rows.every((x) => x.shareOfChange === null)).toBe(true);
+    expect(r.rows[0].pp).toBeCloseTo(25);
+  });
+});
+
+describe("timeline", () => {
+  it("places dates within the year and marks transition years", () => {
+    expect(yearPos("2018-01-01")).toBe(2018);
+    expect(yearPos("2018-07-02")).toBeCloseTo(2018.5, 1);
+    expect(TRANSITION_YEARS).toEqual([1996, 2004, 2011, 2018]);
+  });
+});
+
+import type { Europe, Meta } from "../data";
+import { EuropeSeries, profileDistance } from "./europe";
+import { DIVISIONS } from "./cofog";
+
+describe("europe series", () => {
+  const eu = JSON.parse(readFileSync(new URL("../../public/data/europe.json", import.meta.url), "utf8")) as Europe;
+  const meta = JSON.parse(readFileSync(new URL("../../public/data/meta.json", import.meta.url), "utf8")) as Meta;
+  const s = new EuropeSeries(eu, meta.geos);
+  it("Eurostat Spain matches IGAE Spain (same vintage)", () => {
+    expect(eu.geos.ES.nominal.TOTAL[eu.years.indexOf(2024)]).toBe(spain.nominal.TOTAL[spain.years.indexOf(2024)]);
+  });
+  it("ranking excludes aggregates, sorts descending and never turns missing into zero", () => {
+    const r = s.ranking("TOTAL", 2024, "pct_gdp");
+    expect(r.ok.map((x) => x.geo)).not.toContain("EU27_2020");
+    for (let i = 1; i < r.ok.length; i++) expect(r.ok[i - 1].v).toBeGreaterThanOrEqual(r.ok[i].v);
+    expect(r.agg).toBeCloseTo(48.83, 1);
+    expect(r.ok.every((x) => x.v > 0)).toBe(true);
+  });
+  it("index is 100 in the base year", () => {
+    expect(s.value("DE", "TOTAL", 2010, "index", 2010)).toBeCloseTo(100);
+  });
+  it("profile distance is zero with itself and symmetric", () => {
+    expect(profileDistance(s, "ES", "ES", 2024, DIVISIONS)).toBe(0);
+    expect(profileDistance(s, "ES", "FR", 2024, DIVISIONS)).toBeCloseTo(profileDistance(s, "FR", "ES", 2024, DIVISIONS)!);
+  });
+  it("finds a common reference year", () => {
+    expect(s.commonYear("TOTAL")).toBe(meta.europe.reference_year);
+  });
+});
