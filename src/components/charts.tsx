@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { useLang, useT } from "../i18n";
 import { num } from "../lib/format";
-import { EVENTS, TERMS, TRANSITION_YEARS, eventLabel, termLabel, yearPos } from "../lib/timeline";
+import { EVENTS, PARTY_COLOR, TERMS, TRANSITION_YEARS, eventLabel, termLabel, yearPos } from "../lib/timeline";
 
 export type Scale = ((v: number) => number) & { domain: [number, number]; range: [number, number] };
 export function linear(domain: [number, number], range: [number, number]): Scale {
@@ -99,10 +99,10 @@ export function ContextLayer({ x, top, bottom, show, years, part = "bands" }: { 
           <line x1="0" y1="0" x2="0" y2="6" className="hatch" />
         </pattern>
       </defs>
-      {show.gov && TERMS.map((t, i) => {
+      {show.gov && TERMS.map((t) => {
         const [a, b] = clip(yearPos(t.start), t.end ? yearPos(t.end) : hi);
         if (b <= a) return null;
-        return <rect key={t.id} x={x(a)} y={top - (show.gov ? 18 : 0)} width={x(b) - x(a)} height={bottom - top + (show.gov ? 18 : 0)} className={i % 2 ? "term odd" : "term"} />;
+        return <rect key={t.id} x={x(a)} y={top - (show.gov ? 18 : 0)} width={x(b) - x(a)} height={bottom - top + (show.gov ? 18 : 0)} className="term" fill={PARTY_COLOR[t.party] ?? "var(--ink)"} />;
       })}
       {show.gov && TRANSITION_YEARS.filter((yy) => yy >= lo && yy < hi).map((yy) => (
         <rect key={yy} x={x(yy)} y={top} width={x(yy + 1) - x(yy)} height={bottom - top} fill={`url(#hatch${pid})`} />

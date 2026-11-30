@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Context, CoreData, Europe } from "../data";
 import { useLazy } from "../data";
 import { useLang, useT } from "../i18n";
-import { shortName } from "../lib/cofog";
+import { colorVar, shortName } from "../lib/cofog";
 import { caveatFor, GENERAL_CAVEAT } from "../lib/caveats";
 import { PAIRINGS, unitOf } from "../lib/context";
 import { AGG, EuropeSeries } from "../lib/europe";
@@ -84,16 +84,12 @@ export function ContextSection({ data }: { data: CoreData }) {
       <h2 id="contexto-h" className="display">{t.sec.contexto.titulo}</h2>
       <p className="lede">{t.d.intro}</p>
       {!s || !ctx ? <p className="status">{t.c.cargando}</p> : <>
-        <div className="ctl presets" role="group" aria-label={t.d.sugeridas}>
-          <span className="ctl-label">{t.d.sugeridas}</span>
-          {PAIRINGS.map((p) => (
-            <button key={p.code} type="button" className="chip" aria-pressed={code === p.code && p.indicators.includes(ind)}
-              onClick={() => pickPair(p.code, p.indicators[0])}>{label(p.code)} · {ctx.indicators[p.indicators[0]]?.[lang]}</button>
-          ))}
-        </div>
-        <div className="controls">
-          <label className="ctl"><span className="ctl-label">{t.d.gasto}</span>
-            <select value={code} onChange={(e) => setCode(e.target.value)}>
+        {/* Selección lado a lado: qué gasto (eje vertical) frente a qué indicador (eje horizontal). */}
+        <div className="pickers">
+          <div className="picker" style={{ ["--cat" as string]: colorVar(code) }}>
+            <span className="axis-tag">↑ {t.d.ejeY}</span>
+            <label className="picker-h" htmlFor="d-gasto">{t.d.gasto}</label>
+            <select id="d-gasto" className="big" value={code} onChange={(e) => setCode(e.target.value)}>
               <option value="TOTAL">{t.c.total}</option>
               {cats.filter((c) => c.level === 1).map((d) => (
                 <optgroup key={d.code} label={label(d.code)}>
@@ -102,13 +98,29 @@ export function ContextSection({ data }: { data: CoreData }) {
                 </optgroup>
               ))}
             </select>
-          </label>
-          <label className="ctl"><span className="ctl-label">{t.d.indicador}</span>
-            <select value={ind} onChange={(e) => setInd(e.target.value)}>
-              {suggested.length > 0 && <optgroup label={t.d.sugeridas}>{suggested.map((i) => <option key={i} value={i}>{ctx.indicators[i]?.[lang]}</option>)}</optgroup>}
+            <div className="chips" role="group" aria-label={t.d.sugGasto}>
+              {PAIRINGS.map((p) => (
+                <button key={p.code} type="button" className="chip" aria-pressed={code === p.code}
+                  onClick={() => pickPair(p.code, p.indicators.includes(ind) ? ind : p.indicators[0])}>{label(p.code)}</button>
+              ))}
+            </div>
+          </div>
+          <span className="picker-vs" aria-hidden="true">{t.d.frenteA}</span>
+          <div className="picker">
+            <span className="axis-tag">{t.d.ejeX} →</span>
+            <label className="picker-h" htmlFor="d-ind">{t.d.indicador}</label>
+            <select id="d-ind" className="big" value={ind} onChange={(e) => setInd(e.target.value)}>
+              {suggested.length > 0 && <optgroup label={t.d.sugInd}>{suggested.map((i) => <option key={i} value={i}>{ctx.indicators[i]?.[lang]}</option>)}</optgroup>}
               <optgroup label={t.d.otros}>{indIds.filter((i) => !suggested.includes(i)).map((i) => <option key={i} value={i}>{ctx.indicators[i][lang]}</option>)}</optgroup>
             </select>
-          </label>
+            {suggested.length > 0 && (
+              <div className="chips" role="group" aria-label={t.d.sugInd}>
+                {suggested.map((i) => (
+                  <button key={i} type="button" className="chip" aria-pressed={ind === i} onClick={() => setInd(i)}>{ctx.indicators[i]?.[lang]}</button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
         <div className="controls">
           {years.length > 1 && <YearControl years={years} year={year} onChange={setYear} playing={playing} onToggle={togglePlay} />}

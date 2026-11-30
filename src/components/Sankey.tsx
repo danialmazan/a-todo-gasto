@@ -18,6 +18,8 @@ export interface SankeyProps {
   onSelect: (code: string) => void;
   onBack: () => void;
   title: string;
+  /** Alto del dibujo (px). En escritorio se ajusta al de la ficha de al lado. */
+  height?: number;
 }
 
 /** Sankey horizontal (escritorio y tableta). Total → divisiones → grupos de la división abierta. */
@@ -26,12 +28,12 @@ export function Sankey(p: SankeyProps) {
   const reduce = useReducedMotion();
   const [ref, width] = useWidth<HTMLDivElement>();
   const [hover, setHover] = useState<string | null>(null);
-  const W = Math.max(width, 560), H = 500, nodeW = 12;
+  const W = Math.max(width, 560), H = Math.max(420, p.height ?? 500), nodeW = 12;
   const opened = !!p.open;
   const o = useMemo(() => ({
     width: W, height: H, nodeW, gap: 5, scale: p.scale,
     x0: 34, x1: opened ? Math.round(W * 0.26) : Math.round(W * 0.42), x2: Math.round(W * 0.5),
-  }), [W, p.scale, opened]);
+  }), [W, H, p.scale, opened]);
   const { nodes, ribbons } = layout(p.items, p.open, o);
   const focus = hover ?? p.open?.code ?? null;
   const isDim = (code: string) => {

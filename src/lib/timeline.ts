@@ -32,5 +32,8 @@ export function yearPos(iso: string): number {
 /** Años en los que hubo cambio de presidente: con datos anuales son «mixtos» y no se asignan a nadie. */
 export const TRANSITION_YEARS = TERMS.slice(1).map((t) => Number(t.start.slice(0, 4)));
 
+/** Color habitual de cada partido (solo como tinte suave de fondo en las bandas de presidentes). */
+export const PARTY_COLOR: Record<string, string> = { PSOE: "#E30613", PP: "#1D84CE" };
+
 export const termLabel = (t: Term) => `${t.name} (${t.party})`;
 export const eventLabel = (e: Event, lang: Lang) => e[lang];

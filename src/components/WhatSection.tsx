@@ -1,9 +1,9 @@
-import { useCallback, useMemo } from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { CoreData } from "../data";
 import { useLang, useT } from "../i18n";
 import { DIVISIONS, divisionOf } from "../lib/cofog";
 import type { ViewMetric } from "../lib/fmtMetric";
-import { useMedia, usePlayback, useReducedMotion, useTween } from "../lib/hooks";
+import { useHeight, useMedia, usePlayback, useReducedMotion, useTween } from "../lib/hooks";
 import { SpainSeries } from "../lib/metrics";
 import { groupSmall, type FlowItem } from "../lib/sankey";
 import { useParam } from "../lib/url";
@@ -23,6 +23,18 @@ export function WhatSection({ data }: { data: CoreData }) {
   const t = useT(), lang = useLang();
   const reduce = useReducedMotion();
   const wide = useMedia("(min-width: 600px)");
+  const side = useMedia("(min-width: 1024px)"); // ficha al lado del gráfico
+  // En escritorio, el Sankey ocupa el mismo alto que la ficha: alto de la ficha − resto de la columna del gráfico.
+  const [cardRef, cardH] = useHeight<HTMLDivElement>();
+  const figRef = useRef<HTMLElement>(null);
+  const [extra, setExtra] = useState(140);
+  useLayoutEffect(() => {
+    const fig = figRef.current, svg = fig?.querySelector("svg.sankey");
+    if (!fig || !svg) return;
+    const e = fig.getBoundingClientRect().height - svg.getBoundingClientRect().height;
+    if (Math.abs(e - extra) > 2) setExtra(e);
+  });
+  const sankeyH = side && cardH ? Math.max(500, cardH - extra - 28) : 500;
   const s = useMemo(() => new SpainSeries(data.spain), [data]);
   const base = data.meta.base_year;
   const codes = useMemo(() => new Set(data.meta.categories.map((c) => c.code)), [data]);
@@ -88,12 +100,12 @@ export function WhatSection({ data }: { data: CoreData }) {
           options={VIEW_METRICS.map((m) => ({ id: m, label: t.m[m].short, title: t.m[m].desc(base) }))} />
       </div>
       <div className="a-grid">
-        <figure className="chart" data-chart="en-que">
+        <figure className="chart" data-chart="en-que" ref={figRef}>
           <figcaption className="chart-title">{title} {s.isProvisional(year) && <ProvisionalTag />}</figcaption>
           {wide ? (
             <Sankey items={items} open={open ? { code: open, groups: openGroups } : null} scale={tw[0]}
               selected={cat || null} metric={metric} labelValue={valueOf} labelOf={(c) => labels[c] ?? c}
-              othersLabel={othersLabel} share={share} onSelect={select} onBack={() => setCat("")} title={title} />
+              othersLabel={othersLabel} share={share} onSelect={select} onBack={() => setCat("")} title={title} height={sankeyH} />
           ) : (
             <Hundred items={order.map((c) => ({ code: c, value: nominal(c) }))} groupsOf={(d) => groupsOf(d).shown}
               metric={metric} valueOf={valueOf} share={share} labelOf={(c) => labels[c] ?? c} othersLabel={othersLabel}
@@ -102,7 +114,7 @@ export function WhatSection({ data }: { data: CoreData }) {
           <ChartActions file="en-que" meta={{ title, subtitle: `${t.m[metric].label}${cat ? ` · ${labels[cat] ?? cat}` : ""}`, source: t.share.srcEs, section: "en-que" }}
             csv={() => [["cofog", lang === "es" ? "función" : "function", ...METRICS], ...data.meta.categories.filter((c) => s.nominal(c.code, year) != null).map((c) => [c.code, c[lang], ...METRICS.map((m) => s.value(c.code, year, m))])]} />
         </figure>
-        <CategoryCard code={cat || "TOTAL"} year={year} s={s} meta={data.meta} onClose={cat ? () => setCat("") : undefined} />
+        <div ref={cardRef}><CategoryCard code={cat || "TOTAL"} year={year} s={s} meta={data.meta} onClose={cat ? () => setCat("") : undefined} /></div>
       </div>
     </section>
   );

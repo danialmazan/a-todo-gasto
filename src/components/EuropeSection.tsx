@@ -65,6 +65,9 @@ export function EuropeSection({ data }: { data: CoreData }) {
   const [playing, togglePlay] = usePlayback(years, year, setYear, 800);
   const [metric, setMetric] = useParam<CMetric>("cm", "pct_gdp", useCallback((v: string) => (C_METRICS.includes(v as CMetric) ? (v as CMetric) : null), []));
   const [diff, setDiff] = useParam<DiffRef>("cdif", "none", useCallback((v: string) => (DIFFS.includes(v as DiffRef) ? (v as DiffRef) : null), []));
+  // Controles propios del mapa de calor (independientes del ranking).
+  const [hm, setHm] = useParam<CMetric>("hm", "pct_gdp", useCallback((v: string) => (C_METRICS.includes(v as CMetric) ? (v as CMetric) : null), []));
+  const [hdif, setHdif] = useParam<DiffRef>("hdif", "none", useCallback((v: string) => (DIFFS.includes(v as DiffRef) ? (v as DiffRef) : null), []));
   const geoCodes = useMemo(() => new Set(meta.geos.map((g) => g.code)), [meta.geos]);
   const [paisStr, setPaisStr] = useParam("pais", DEFAULT_COUNTRIES, useCallback((v: string) => (v.split(",").every((g) => geoCodes.has(g)) ? v : null), [geoCodes]));
   const countries = paisStr.split(",").filter(Boolean);
@@ -78,6 +81,7 @@ export function EuropeSection({ data }: { data: CoreData }) {
   const divisions = cats.filter((c) => c.level === 1);
   const mOpts = C_METRICS.map((m) => ({ id: m, label: t.m[m].short, title: (t.m[m].desc as (b: number) => string)(meta.base_year) }));
   const yLabel = `${year}`;
+  const diffOpts = [{ id: "none" as DiffRef, label: t.c.ninguna }, { id: "ES" as DiffRef, label: t.c.vsEs }, { id: AGG as DiffRef, label: t.c.vsEu }];
 
   return (
     <section id="europa" className="chapter" aria-labelledby="europa-h" ref={ref} style={{ ["--cat" as string]: colorVar(code) }}>
@@ -97,8 +101,8 @@ export function EuropeSection({ data }: { data: CoreData }) {
             </select>
           </label>
           <YearControl years={years} year={year} onChange={setYear} playing={playing} onToggle={togglePlay} />
-          <Seg label={t.a.metrica} value={metric} onChange={setMetric} options={mOpts} />
         </div>
+        <p className="note">{t.c.comunes}</p>
         {isGroup && <p className="note">{t.c.gruposFaltan}</p>}
         <p className="insight" aria-live="polite"><RichText text={insightEurope(s, cats, meta.geos, code, year, lang)} /></p>
 
@@ -106,8 +110,8 @@ export function EuropeSection({ data }: { data: CoreData }) {
           <h3 className="sub-h">{t.c.c1}: <CatLink code={code}>{label(code)}</CatLink>, {yLabel}</h3>
           <p className="sub-lede">{t.c.c1sub}</p>
           <div className="controls">
-            <Seg label={t.c.frente} value={diff} onChange={setDiff}
-              options={[{ id: "none", label: t.c.ninguna }, { id: "ES", label: t.c.vsEs }, { id: AGG, label: t.c.vsEu }]} />
+            <Seg label={t.a.metrica} value={metric} onChange={setMetric} options={mOpts} />
+            <Seg label={t.c.frente} value={diff} onChange={setDiff} options={diffOpts} />
           </div>
           <Ranking s={s} geos={meta.geos} code={code} year={year} metric={metric} diff={diff} selected={countries} onToggle={toggleCountry} />
           <p className="note">{metric === "pps_pc" ? `${t.c.pps} ` : ""}{t.c.euroNoUK} * = {t.provisional}.</p>
@@ -154,10 +158,14 @@ export function EuropeSection({ data }: { data: CoreData }) {
         <div className="sub-block">
           <h3 className="sub-h">{t.c.c4}, {yLabel}</h3>
           <p className="sub-lede">{t.c.c4sub}</p>
-          <Heatmap s={s} geos={meta.geos} cats={cats} year={year} metric={metric} diff={diff}
+          <div className="controls">
+            <Seg label={t.a.metrica} value={hm} onChange={setHm} options={mOpts} />
+            <Seg label={t.c.frente} value={hdif} onChange={setHdif} options={diffOpts} />
+          </div>
+          <Heatmap s={s} geos={meta.geos} cats={cats} year={year} metric={hm} diff={hdif}
             selected={countries} selectedCode={divisionOf(code) ?? ""}
             onCell={(g, c) => { setCode(c); if (!countries.includes(g)) toggleCountry(g); }} />
-          <p className="note">{diff === "none" ? t.c.escalaColumna : t.c.escalaDif(geoName(meta.geos, diff, lang))}</p>
+          <p className="note">{hdif === "none" ? t.c.escalaColumna : t.c.escalaDif(geoName(meta.geos, hdif, lang))}</p>
         </div>
         <p className="note">{t.c.eurostat(fmtDate(meta.vintage.eurostat_updated.gov_10a_exp ?? meta.vintage.built, lang))}</p>
       </>}

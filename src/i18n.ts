@@ -152,6 +152,7 @@ const es = {
     eurostat: (u: string) => `Fuente: Eurostat (gov_10a_exp, nama_10_gdp, prc_ppp_ind_1), actualizado ${u}.`,
     euroNoUK: "Reino Unido no aparece: Eurostat ya no publica sus cuentas públicas por funciones.",
     crecimiento: "Crecimiento real",
+    comunes: "Función y año se aplican a toda la sección; cada gráfico tiene además sus propios controles.",
   },
   share: {
     grupo: "Compartir y descargar",
@@ -175,6 +176,11 @@ const es = {
     verTendencia: "Tendencia",
     trayectorias: "Las líneas muestran el recorrido de un país: cómo se han movido a la vez su indicador y su gasto desde el primer año con datos hasta el año elegido. España aparece por defecto; pulsa cualquier punto para añadir o quitar el recorrido de ese país.",
     caveatsT: "Antes de comparar",
+    ejeY: "Eje vertical",
+    ejeX: "Eje horizontal",
+    sugGasto: "Funciones con indicadores sugeridos",
+    sugInd: "Indicadores relacionados",
+    frenteA: "frente a",
     fuente: "Fuente: Eurostat (gov_10a_exp y tablas de población, mercado laboral, salud, deuda y vivienda).",
   },
   ficha: {
@@ -350,6 +356,7 @@ const en: Dict = {
     eurostat: (u: string) => `Source: Eurostat (gov_10a_exp, nama_10_gdp, prc_ppp_ind_1), updated ${u}.`,
     euroNoUK: "The United Kingdom is not shown: Eurostat no longer publishes its government spending by function.",
     crecimiento: "Real growth",
+    comunes: "Function and year apply to the whole section; each chart also has its own controls.",
   },
   share: {
     grupo: "Share and download",
@@ -373,6 +380,11 @@ const en: Dict = {
     verTendencia: "Trend",
     trayectorias: "The lines show a country's path: how its indicator and its spending have moved together from the first year with data up to the chosen year. Spain is shown by default; click any dot to add or remove that country's path.",
     caveatsT: "Before comparing",
+    ejeY: "Vertical axis",
+    ejeX: "Horizontal axis",
+    sugGasto: "Functions with suggested indicators",
+    sugInd: "Related indicators",
+    frenteA: "against",
     fuente: "Source: Eurostat (gov_10a_exp and tables on population, labour market, health, debt and housing).",
   },
   ficha: {

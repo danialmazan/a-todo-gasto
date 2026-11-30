@@ -77,7 +77,9 @@ main { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter) 64px; }
 .status { color: var(--muted); margin: 24px 0; }
 
 /* ---------- Apertura ---------- */
-.opening { padding: clamp(24px, 6vw, 64px) 0 clamp(32px, 5vw, 56px); }
+.opening { padding: clamp(24px, 6vw, 64px) 0 0; }
+/* La fila de cifras cierra la apertura: su línea inferior hace de separador con la sección A. */
+.opening + .chapter, .opening + .status + .chapter { border-top: 0; margin-top: 0; padding-top: clamp(32px, 5vw, 48px); }
 .opening h1 { font-size: clamp(52px, 12vw, 120px); margin: 0; }
 .opening .lema { font-size: clamp(18px, 2.4vw, 22px); margin: 12px 0 0; color: var(--muted); }
 .headline { margin-top: clamp(32px, 6vw, 64px); }
@@ -177,7 +179,7 @@ svg.sankey .sel-ring { fill: none; stroke: var(--ink); stroke-width: 2; }
 .card dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
 .card .changes dd { font-weight: 600; }
 .card .changes .sub-dd { display: block; font-weight: 400; font-size: 13px; }
-.spark { display: block; width: 100%; max-width: 360px; height: auto; }
+.spark { display: block; width: 100%; height: auto; }
 .spark-area { fill: var(--cat); opacity: .12; }
 .spark-line { fill: none; stroke: var(--cat); stroke-width: 2; }
 .spark-line.prov { stroke-dasharray: 3 3; }
@@ -212,8 +214,8 @@ label.check input { accent-color: var(--ink); width: 16px; height: 16px; }
 .tip text { font: 400 12px var(--f-body); fill: var(--ink); font-variant-numeric: tabular-nums; }
 .tip .tip-t { font-weight: 700; font-size: 13px; }
 .tip .strong { font-weight: 700; }
-.ctx .term { fill: var(--ink); opacity: .035; }
-.ctx .term.odd { opacity: .075; }
+.ctx .term { opacity: .09; }
+:root[data-theme="dark"] .ctx .term { opacity: .16; }
 .ctx .term-lbl { font: 600 11px var(--f-body); fill: var(--muted); }
 .ctx .hatch { stroke: var(--muted); stroke-width: 1.2; opacity: .45; }
 .ctx .event { fill: var(--c04); opacity: .07; }
@@ -388,6 +390,18 @@ tr.tot th, tr.tot td { font-weight: 700; }
 .heat td.tot button { font-weight: 700; }
 .pair-rows li.total-row { border-top: 0; padding-bottom: 10px; border-bottom: 2px solid var(--ink); margin-bottom: 4px; }
 .pair-name.static { cursor: default; font-weight: 700; }
+
+/* Selección lado a lado (sección D) */
+.pickers { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: stretch; margin: 6px 0 18px; }
+.picker { background: var(--panel); border: 1px solid var(--hair); border-top: 4px solid var(--cat, var(--ink)); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.picker .axis-tag { font-size: 12px; color: var(--muted); }
+.picker-h { font-family: var(--f-display); font-weight: 800; font-stretch: 75%; font-size: 24px; line-height: 1; }
+.picker select.big { font-size: 16px; min-height: 44px; width: 100%; max-width: none; }
+.picker .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.picker .chip { border: 1px solid var(--hair); border-radius: 999px; background: var(--bg); padding: 5px 10px; min-height: 32px; }
+.picker .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.picker-vs { align-self: center; font-family: var(--f-display); font-weight: 800; font-stretch: 75%; font-size: 22px; color: var(--muted); }
+@media (max-width: 759px) { .pickers { grid-template-columns: 1fr; } .picker-vs { justify-self: center; } }
 
 /* ---------- Pie ---------- */
 .site-footer { border-top: 1px solid var(--hair); padding: 14px var(--gutter); font-size: 13px; color: var(--muted);

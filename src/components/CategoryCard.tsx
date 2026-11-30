@@ -7,13 +7,16 @@ import { num, pp, signed } from "../lib/format";
 import { fmtMetric } from "../lib/fmtMetric";
 import { europeValue, METRICS, type SpainSeries } from "../lib/metrics";
 import { CatIcon, ProvisionalTag } from "./ui";
+import { useWidth } from "../lib/hooks";
 import { CatLink } from "./CatModal";
 import { groupDef } from "../lib/cofogGroups";
 import { pct } from "../lib/format";
 
 function Sparkline({ points, year, provisional }: { points: { year: number; value: number }[]; year: number; provisional: (y: number) => boolean }) {
+  const [ref, width] = useWidth<HTMLDivElement>();
   if (points.length < 2) return null;
-  const W = 300, H = 72, P = 4;
+  // El SVG se dibuja al ancho real del contenedor: ocupa todo el ancho sin agrandar el texto.
+  const W = Math.max(width, 200), H = 84, P = 4;
   const xs = (y: number) => P + ((y - points[0].year) / (points[points.length - 1].year - points[0].year)) * (W - 2 * P);
   const max = Math.max(...points.map((p) => p.value)), min = 0;
   const ys = (v: number) => H - P - ((v - min) / (max - min || 1)) * (H - 2 * P);
@@ -23,14 +26,14 @@ function Sparkline({ points, year, provisional }: { points: { year: number; valu
   const line = (pts: typeof points) => pts.map((p, i) => `${i ? "L" : "M"}${xs(p.year).toFixed(1)} ${ys(p.value).toFixed(1)}`).join("");
   const cur = points.find((p) => p.year === year);
   return (
-    <svg className="spark" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+    <div ref={ref}><svg className="spark" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
       <path d={`${line(points)}L${xs(points[points.length - 1].year)} ${H - P}L${xs(points[0].year)} ${H - P}Z`} className="spark-area" />
       <path d={line(firm)} className="spark-line" />
       {prov.length > 0 && lastFirm && <path d={line([lastFirm, ...prov])} className="spark-line prov" />}
       {cur && <circle cx={xs(cur.year)} cy={ys(cur.value)} r={3.5} className="spark-dot" />}
       <text x={P} y={H - 6} className="spark-yr">{points[0].year}</text>
       <text x={W - P} y={H - 6} className="spark-yr" textAnchor="end">{points[points.length - 1].year}</text>
-    </svg>
+    </svg></div>
   );
 }
 
