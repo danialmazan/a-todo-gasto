@@ -8,6 +8,7 @@ import { PAIRINGS, unitOf } from "../lib/context";
 import { AGG, EuropeSeries } from "../lib/europe";
 import { usePlayback } from "../lib/hooks";
 import { useParam } from "../lib/url";
+import { CatLink, RichText } from "./CatModal";
 import { insightContext } from "../lib/insights";
 import { Scatter, type ScatterMetric } from "./Scatter";
 import { Seg, YearControl } from "./ui";
@@ -49,7 +50,6 @@ export function ContextSection({ data }: { data: CoreData }) {
   const indIds = ctx ? Object.keys(ctx.indicators) : [];
   const [ind, setInd] = useParam("ind", "pop65", useCallback((v: string) => (/^[a-z0-9_]+$/.test(v) ? v : null), []));
   const [metric, setMetric] = useParam<ScatterMetric>("dm", "pct_gdp", useCallback((v: string) => (D_METRICS.includes(v as ScatterMetric) ? (v as ScatterMetric) : null), []));
-  const [sizedStr, setSized] = useParam("tam", "1", useCallback((v: string) => (v === "0" || v === "1" ? v : null), []));
   const [trendStr, setTrend] = useParam("tend", "0", useCallback((v: string) => (v === "0" || v === "1" ? v : null), []));
   const geoCodes = useMemo(() => new Set(meta.geos.map((g) => g.code)), [meta.geos]);
   const [trailStr, setTrailStr] = useParam("rastro", "ES", useCallback((v: string) => (v.split(",").every((g) => geoCodes.has(g)) ? v : null), [geoCodes]));
@@ -113,18 +113,18 @@ export function ContextSection({ data }: { data: CoreData }) {
         <div className="controls">
           {years.length > 1 && <YearControl years={years} year={year} onChange={setYear} playing={playing} onToggle={togglePlay} />}
           <Seg label={t.a.metrica} value={metric} onChange={setMetric} options={D_METRICS.map((m) => ({ id: m, label: t.m[m].short }))} />
-          <label className="check"><input type="checkbox" checked={sizedStr === "1"} onChange={(e) => setSized(e.target.checked ? "1" : "0")} /> {t.d.tamano}</label>
           <label className="check"><input type="checkbox" checked={trendStr === "1"} onChange={(e) => setTrend(e.target.checked ? "1" : "0")} /> {t.d.verTendencia}</label>
         </div>
-        {years.length > 0 && <p className="insight" aria-live="polite">{insightContext(s, ctx, cats, code, ind, year, lang)}</p>}
+        <p className="sub-lede">{t.d.trayectorias}</p>
+        {years.length > 0 && <p className="insight" aria-live="polite"><RichText text={insightContext(s, ctx, cats, code, ind, year, lang)} /></p>}
         {years.length === 0 ? <p className="note">{t.c.sinDato(label(code))}</p> : (
           <Scatter s={s} ctx={ctx} geos={meta.geos} code={code} ind={ind} year={year} years={years} metric={metric}
-            sized={sizedStr === "1"} trend={trendStr === "1"} trails={trails} xLabel={xLabel} yLabel={yLabel} onToggle={toggleTrail} />
+            sized trend={trendStr === "1"} trails={trails} xLabel={xLabel} yLabel={yLabel} onToggle={toggleTrail} />
         )}
-        <p className="note">{t.d.trayectorias} {metric === "pps_pc" ? t.c.pps : ""}</p>
+        {metric === "pps_pc" && <p className="note">{t.c.pps}</p>}
         <aside className="caveats" aria-labelledby="caveats-h">
           <h3 id="caveats-h">{t.d.caveatsT}</h3>
-          {caveat && <p><strong>{label(code)}.</strong> {caveat[lang]}</p>}
+          {caveat && <p><strong><CatLink code={code}>{label(code)}</CatLink>.</strong> {caveat[lang]}</p>}
           <p>{GENERAL_CAVEAT[lang]}</p>
         </aside>
         <p className="note">{t.d.fuente}</p>

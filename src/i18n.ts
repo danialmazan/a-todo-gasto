@@ -4,6 +4,9 @@ export type Lang = "es" | "en";
 export const LangCtx = createContext<Lang>("es");
 export const useLang = () => useContext(LangCtx);
 
+/** Año base de los euros constantes (igual que pipeline/sources.py BASE_YEAR). */
+export const BASE_YEAR = 2025;
+
 export type SectionId = "en-que" | "cambio" | "europa" | "contexto" | "metodologia";
 
 const es = {
@@ -30,7 +33,7 @@ const es = {
   apertura: {
     kicker: (y: string) => `En ${y}, las Administraciones Públicas de España gastaron`,
     total: "millones de euros",
-    explica: "Es el gasto de todas las administraciones (Estado, comunidades autónomas, ayuntamientos y Seguridad Social) sin contar dos veces lo que se transfieren entre sí. Cada franja de color es una de las diez grandes funciones del gasto.",
+    explica: "Es el gasto de todas las administraciones: Estado, comunidades autónomas, ayuntamientos y Seguridad Social.",
     pib: "del PIB",
     porHab: (b: number) => `por habitante, en euros de ${b}`,
     frente: (y: number) => `en términos reales frente a ${y}`,
@@ -61,7 +64,7 @@ const es = {
     porHab: "por habitante",
   },
   m: {
-    real: { label: "Euros constantes", short: "Real", desc: (b: number) => `Gasto en euros de ${b}, descontada la inflación con el deflactor del PIB.` },
+    real: { label: `Euros constantes (${BASE_YEAR})`, short: "Real", desc: (b: number) => `Gasto en euros de ${b}, descontada la inflación con el deflactor del PIB.` },
     pct_gdp: { label: "% del PIB", short: "% PIB", desc: () => "Gasto en porcentaje del producto interior bruto del mismo año." },
     real_pc: { label: "Por habitante", short: "Por hab.", desc: (b: number) => `Gasto real dividido entre la población media del año, en euros de ${b}.` },
     nominal: { label: "Euros corrientes", short: "Nominal", desc: () => "Gasto en euros de cada año, sin descontar la inflación." },
@@ -123,7 +126,7 @@ const es = {
     c2: "Evolución por países",
     c2sub: "Elige los países que quieras comparar.",
     c3: "España frente a otro país",
-    c3sub: "Las barras usan la misma escala: se ordenan por la diferencia.",
+    c3sub: "Las funciones comparten escala y se ordenan por la diferencia; el gasto total, arriba, usa su propia escala.",
     c4: "Mapa de calor",
     c4sub: "Países en filas y funciones en columnas. Pulsa una columna para ordenar o una celda para seleccionar.",
     diferencia: "Diferencia",
@@ -170,12 +173,22 @@ const es = {
     tamano: "Tamaño según población",
     tendencia: (r2: string, n: number) => `Línea: tendencia descriptiva de mínimos cuadrados (r² = ${r2}, ${n} países). Resume la relación entre las dos variables en el año elegido; no indica causa ni un nivel «correcto» de gasto.`,
     verTendencia: "Tendencia",
-    trayectorias: "Pulsa un país para ver su recorrido desde el primer año disponible.",
+    trayectorias: "Las líneas muestran el recorrido de un país: cómo se han movido a la vez su indicador y su gasto desde el primer año con datos hasta el año elegido. España aparece por defecto; pulsa cualquier punto para añadir o quitar el recorrido de ese país.",
     caveatsT: "Antes de comparar",
     fuente: "Fuente: Eurostat (gov_10a_exp y tablas de población, mercado laboral, salud, deuda y vivienda).",
   },
   ficha: {
+    dialogo: "Ficha de la categoría de gasto",
+    abrir: "Ver la ficha de esta categoría",
+    subcategorias: (y: number) => `Subcategorías (${y}, % de la función)`,
+    desdeCol: "Desde",
+    realCol: "Real",
+    pibCol: "% PIB",
+    pesoCol: "Peso",
+    cambiosNota: "Real: variación del gasto en euros constantes. % PIB y Peso: cambio en puntos porcentuales.",
     cerrar: "Cerrar ficha",
+    mostrar: "Mostrar la metodología",
+    ocultar: "Ocultar la metodología",
     parteDe: (d: string) => `Parte de ${d}`,
     oficial: "Nombre oficial",
     cifras: (y: string) => `Cifras de ${y}`,
@@ -218,7 +231,7 @@ const en: Dict = {
   apertura: {
     kicker: (y: string) => `In ${y}, Spain's public administrations spent`,
     total: "million euros",
-    explica: "This is the spending of every administration (central government, regions, local councils and Social Security) without counting twice what they transfer to each other. Each colour band is one of the ten main spending functions.",
+    explica: "This is the spending of every administration: central government, regions, local councils and Social Security.",
     pib: "of GDP",
     porHab: (b: number) => `per person, in ${b} euros`,
     frente: (y: number) => `in real terms vs ${y}`,
@@ -249,7 +262,7 @@ const en: Dict = {
     porHab: "per person",
   },
   m: {
-    real: { label: "Constant euros", short: "Real", desc: (b: number) => `Spending in ${b} euros, adjusted for inflation with the GDP deflator.` },
+    real: { label: `Constant euros (${BASE_YEAR})`, short: "Real", desc: (b: number) => `Spending in ${b} euros, adjusted for inflation with the GDP deflator.` },
     pct_gdp: { label: "% of GDP", short: "% GDP", desc: () => "Spending as a percentage of gross domestic product in the same year." },
     real_pc: { label: "Per person", short: "Per person", desc: (b: number) => `Real spending divided by the year's average population, in ${b} euros.` },
     nominal: { label: "Current euros", short: "Nominal", desc: () => "Spending in each year's euros, not adjusted for inflation." },
@@ -311,7 +324,7 @@ const en: Dict = {
     c2: "Trends by country",
     c2sub: "Choose the countries you want to compare.",
     c3: "Spain and another country",
-    c3sub: "Bars share the same scale and are sorted by the difference.",
+    c3sub: "Functions share one scale and are sorted by the difference; total spending, at the top, uses its own scale.",
     c4: "Heatmap",
     c4sub: "Countries in rows, functions in columns. Click a column to sort or a cell to select.",
     diferencia: "Difference",
@@ -358,12 +371,22 @@ const en: Dict = {
     tamano: "Size by population",
     tendencia: (r2: string, n: number) => `Line: descriptive least-squares trend (r² = ${r2}, ${n} countries). It summarises the relationship between the two variables in the chosen year; it does not indicate cause or a “correct” level of spending.`,
     verTendencia: "Trend",
-    trayectorias: "Click a country to see its path since the first available year.",
+    trayectorias: "The lines show a country's path: how its indicator and its spending have moved together from the first year with data up to the chosen year. Spain is shown by default; click any dot to add or remove that country's path.",
     caveatsT: "Before comparing",
     fuente: "Source: Eurostat (gov_10a_exp and tables on population, labour market, health, debt and housing).",
   },
   ficha: {
+    dialogo: "Spending category card",
+    abrir: "Open this category's card",
+    subcategorias: (y: number) => `Subcategories (${y}, % of the function)`,
+    desdeCol: "Since",
+    realCol: "Real",
+    pibCol: "% GDP",
+    pesoCol: "Share",
+    cambiosNota: "Real: change in constant-euro spending. % GDP and Share: change in percentage points.",
     cerrar: "Close card",
+    mostrar: "Show the methodology",
+    ocultar: "Hide the methodology",
     parteDe: (d: string) => `Part of ${d}`,
     oficial: "Official name",
     cifras: (y: string) => `Figures for ${y}`,

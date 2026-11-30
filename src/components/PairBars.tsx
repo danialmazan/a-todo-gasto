@@ -21,6 +21,9 @@ export function PairBars({ s, geos, cats, partner, year, metric, onSelect, selec
   const pg = geos.find((g) => g.code === partner), eg = geos.find((g) => g.code === "ES");
   const label = (c: string) => shortName(c, lang, cats.find((x) => x.code === c)?.[lang] ?? c);
   if (!rows.length) return <p className="note">{t.c.sinDato(geoName(geos, partner, lang))}</p>;
+  // Fila de gasto total, con su propia escala (es varias veces mayor que cualquier función).
+  const tEs = s.value("ES", "TOTAL", year, metric), tP = s.value(partner, "TOTAL", year, metric);
+  const tMax = Math.max(tEs ?? 0, tP ?? 0) || 1;
 
   return (
     <div className="pair">
@@ -29,6 +32,16 @@ export function PairBars({ s, geos, cats, partner, year, metric, onSelect, selec
         <span><span className="k other" /> <Flag geo={pg} size={16} /> {geoName(geos, partner, lang)}</span>
       </div>
       <ul className="pair-rows">
+        {metric !== "pct_total" && tEs != null && tP != null && (
+          <li className="total-row" style={{ ["--cat" as string]: "var(--ink)" }}>
+            <span className="pair-name static">{t.c.total}</span>
+            <span className="pair-bars">
+              <span className="b es"><i style={{ width: `${(100 * tEs) / tMax}%` }} /><em>{fmtEu(tEs, metric, lang)}</em></span>
+              <span className="b other"><i style={{ width: `${(100 * tP) / tMax}%` }} /><em>{fmtEu(tP, metric, lang)}</em></span>
+            </span>
+            <span className={`pair-diff ${tEs >= tP ? "more" : "less"}`}>{fmtDiff(tEs, tP, metric, lang)}</span>
+          </li>
+        )}
         {rows.map((r) => (
           <li key={r.c} className={selectedCode === r.c ? "sel" : undefined} style={{ ["--cat" as string]: colorVar(r.c) }}>
             <button type="button" className="pair-name" onClick={() => onSelect(r.c)}>
@@ -43,7 +56,7 @@ export function PairBars({ s, geos, cats, partner, year, metric, onSelect, selec
         ))}
       </ul>
       <ChartActions file="comparacion" meta={{ title: t.c.c3, subtitle: String(year), source: t.share.srcEu, section: "europa" }}
-        csv={() => [["cofog", geoName(geos, "ES", lang), geoName(geos, partner, lang), t.c.diferencia], ...rows.map((r) => [label(r.c), r.es, r.p, r.es - r.p])]} />
+        csv={() => [["cofog", geoName(geos, "ES", lang), geoName(geos, partner, lang), t.c.diferencia], [t.c.total, tEs, tP, tEs != null && tP != null ? tEs - tP : null], ...rows.map((r) => [label(r.c), r.es, r.p, r.es - r.p])]} />
     </div>
   );
 }

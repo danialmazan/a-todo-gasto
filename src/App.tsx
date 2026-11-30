@@ -9,6 +9,7 @@ import { ChangeSection } from "./components/ChangeSection";
 import { EuropeSection } from "./components/EuropeSection";
 import { ContextSection } from "./components/ContextSection";
 import { MethodSection } from "./components/MethodSection";
+import { CatModalProvider } from "./components/CatModal";
 
 export function App({ lang }: { lang: Lang }) {
   return (
@@ -29,7 +30,7 @@ function Shell({ lang }: { lang: Lang }) {
     return () => ts.forEach(clearTimeout);
   }, [data]);
   return (
-    <>
+    <CatModalProvider data={data}>
       <Header lang={lang} />
       <main>
         <Opening data={data} />
@@ -41,7 +42,7 @@ function Shell({ lang }: { lang: Lang }) {
         {data && <ContextSection data={data} />}
         {data && <MethodSection data={data} />}
       </main>
-      <Footer built={data?.meta.vintage.built} />
-    </>
+      <Footer />
+    </CatModalProvider>
   );
 }

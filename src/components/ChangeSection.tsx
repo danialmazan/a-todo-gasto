@@ -5,6 +5,7 @@ import { shortName } from "../lib/cofog";
 import { PRESET_STARTS } from "../lib/change";
 import { SpainSeries, type MetricId } from "../lib/metrics";
 import { useParam } from "../lib/url";
+import { RichText } from "./CatModal";
 import { insightChange } from "../lib/insights";
 import type { ContextShow } from "./charts";
 import { ContextToggles } from "./charts";
@@ -72,7 +73,7 @@ export function ChangeSection({ data }: { data: CoreData }) {
 
   // B4
   const yearOk = useCallback((v: string) => (s.years.includes(Number(v)) ? v : null), [s]);
-  const [deStr, setDe] = useParam("de", "2019", yearOk);
+  const [deStr, setDe] = useParam("de", "2018", yearOk);
   const [aStr, setA] = useParam("a", String(s.last), yearOk);
   let from = Number(deStr), to = Number(aStr);
   if (from > to) [from, to] = [to, from];
@@ -86,7 +87,7 @@ export function ChangeSection({ data }: { data: CoreData }) {
   return (
     <section id="cambio" className="chapter" aria-labelledby="cambio-h">
       <h2 id="cambio-h" className="display">{t.sec.cambio.titulo}</h2>
-      <p className="insight">{insightChange(s, cats, s.years[0], s.last, "real", lang)}</p>
+      <p className="insight"><RichText text={insightChange(s, cats, s.years[0], s.last, "real", lang)} /></p>
       <p className="lede">{t.b.intro}</p>
 
       <div className="sub-block">
@@ -157,7 +158,7 @@ export function ChangeSection({ data }: { data: CoreData }) {
           <Seg label={t.b.vista} value={b4v} onChange={setB4v}
             options={[{ id: "contrib", label: t.b.vContrib }, { id: "abs", label: t.b.vCambio }, { id: "rel", label: t.b.vRel }]} />
         </div>
-        <p className="insight" aria-live="polite">{insightChange(s, cats, from, to, b4m, lang)}</p>
+        <p className="insight" aria-live="polite"><RichText text={insightChange(s, cats, from, to, b4m, lang)} /></p>
         <Decomposition s={s} cats={cats} from={from} to={to} metric={b4m} view={b4v} />
       </div>
     </section>

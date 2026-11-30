@@ -1,6 +1,7 @@
 import type { GeoInfo } from "../data";
 import { useLang, useT } from "../i18n";
 import { colorVar } from "../lib/cofog";
+import { countryColors } from "../lib/countryColors";
 import { AGG, type EuMetric, type EuropeSeries } from "../lib/europe";
 import { num, pp } from "../lib/format";
 import { useWidth } from "../lib/hooks";
@@ -12,8 +13,8 @@ import { ChartActions } from "./ChartActions";
 
 export type LineMetric = EuMetric | "diff";
 
-/** C2 · Evolución por países. España con el color de la función, la UE27 discontinua y el resto en gris
- *  con etiqueta directa (los colores quedan reservados a las funciones). */
+/** C2 · Evolución por países: cada país con un color propio (representativo si es posible), la UE27 discontinua
+ *  y etiqueta directa al final de cada línea. */
 export function CountryLines({ s, geos, code, metric, base, countries, onRemove }: {
   s: EuropeSeries; geos: GeoInfo[]; code: string; metric: LineMetric; base: number; countries: string[];
   onRemove: (g: string) => void;
@@ -42,7 +43,9 @@ export function CountryLines({ s, geos, code, metric, base, countries, onRemove 
   const y = linear([yMin, yMax], [H - m.b, m.t]);
   const ticks = niceTicks(yMin, yMax, narrow ? 4 : 5);
   const { hy, handlers, onKey } = useYearHover(years);
-  const style = (g: string) => (g === "ES" ? { stroke: colorVar(code), w: 3, dash: "" } : g === AGG ? { stroke: "var(--ink)", w: 2.2, dash: "6 4" } : { stroke: "var(--muted)", w: 1.6, dash: "" });
+  const cc = countryColors(countries.filter((g) => g !== AGG));
+  const style = (g: string) => (metric === "diff" ? { stroke: colorVar(code), w: 3, dash: "" }
+    : g === AGG ? { stroke: "var(--ink)", w: 2.2, dash: "6 4" } : { stroke: cc[g] ?? "var(--muted)", w: g === "ES" ? 3.2 : 2.2, dash: "" });
   const fmt = (v: number | null) => (metric === "diff" ? (v == null ? "–" : pp(v, lang, 1)) : fmtEu(v, metric, lang));
   const ends = series.filter((d) => d.pts.length).map((d) => ({ g: d.g, y: y(d.pts[d.pts.length - 1].v) })).sort((a, b) => a.y - b.y);
   for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
@@ -54,7 +57,7 @@ export function CountryLines({ s, geos, code, metric, base, countries, onRemove 
       <svg viewBox={`0 0 ${W} ${H}`} className="chart-svg" role="img" aria-label={`${t.c.c2} (${unit})`} tabIndex={0} onKeyDown={onKey}>
         <ValueAxis y={y} x0={m.l} x1={W - m.r} ticks={ticks} fmt={metric === "index" || metric === "diff" ? (v) => num(v, lang) : axisFmt(metric, lang)} />
         {(metric === "index" || metric === "diff") && <line x1={m.l} x2={W - m.r} y1={y(metric === "index" ? 100 : 0)} y2={y(metric === "index" ? 100 : 0)} className="ref100" />}
-        {/* primero los grises, encima la UE27 y España */}
+        {/* España y la UE27 encima del resto */}
         {[...series].sort((a, b) => (a.g === "ES" ? 1 : a.g === AGG ? 0.5 : 0) - (b.g === "ES" ? 1 : b.g === AGG ? 0.5 : 0)).map((d) => {
           const st = style(d.g);
           return <path key={d.g} d={line(d.pts)} className="tline" stroke={st.stroke} strokeWidth={st.w} strokeDasharray={st.dash} />;
@@ -63,7 +66,7 @@ export function CountryLines({ s, geos, code, metric, base, countries, onRemove 
           <path d={`${line(series[0].pts)}L${x(series[0].pts[series[0].pts.length - 1].y + 0.5)} ${y(0)}L${x(series[0].pts[0].y + 0.5)} ${y(0)}Z`} className="diff-area" style={{ fill: colorVar(code) }} />
         )}
         {!narrow && ends.map((e) => (
-          <text key={e.g} x={W - m.r + 8} y={e.y + 4} className="end-lbl" fill={e.g === "ES" ? colorVar(code) : e.g === AGG ? "var(--ink)" : "var(--muted)"}>
+          <text key={e.g} x={W - m.r + 8} y={e.y + 4} className="end-lbl" fill={style(e.g).stroke}>
             {metric === "diff" ? t.c.difEsUe : geoName(geos, e.g, lang)}
           </text>
         ))}

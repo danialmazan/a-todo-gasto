@@ -6,6 +6,7 @@ import { colorVar, divisionOf, shortName } from "../lib/cofog";
 import { AGG, EuropeSeries } from "../lib/europe";
 import { usePlayback } from "../lib/hooks";
 import { useParam } from "../lib/url";
+import { CatLink, RichText } from "./CatModal";
 import { insightEurope } from "../lib/insights";
 import { CountryLines, type LineMetric } from "./CountryLines";
 import { geoName } from "./Geo";
@@ -99,10 +100,10 @@ export function EuropeSection({ data }: { data: CoreData }) {
           <Seg label={t.a.metrica} value={metric} onChange={setMetric} options={mOpts} />
         </div>
         {isGroup && <p className="note">{t.c.gruposFaltan}</p>}
-        <p className="insight" aria-live="polite">{insightEurope(s, cats, meta.geos, code, year, lang)}</p>
+        <p className="insight" aria-live="polite"><RichText text={insightEurope(s, cats, meta.geos, code, year, lang)} /></p>
 
         <div className="sub-block">
-          <h3 className="sub-h">{t.c.c1}: {label(code)}, {yLabel}</h3>
+          <h3 className="sub-h">{t.c.c1}: <CatLink code={code}>{label(code)}</CatLink>, {yLabel}</h3>
           <p className="sub-lede">{t.c.c1sub}</p>
           <div className="controls">
             <Seg label={t.c.frente} value={diff} onChange={setDiff}
@@ -113,7 +114,7 @@ export function EuropeSection({ data }: { data: CoreData }) {
         </div>
 
         <div className="sub-block">
-          <h3 className="sub-h">{t.c.c2}: {label(code)}</h3>
+          <h3 className="sub-h">{t.c.c2}: <CatLink code={code}>{label(code)}</CatLink></h3>
           <p className="sub-lede">{t.c.c2sub}</p>
           <div className="controls">
             <Seg label={t.a.metrica} value={lineM} onChange={setLineM}

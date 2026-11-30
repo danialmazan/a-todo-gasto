@@ -160,3 +160,15 @@ describe("insights", () => {
     expect(insightEurope(e, meta.categories, meta.geos, "TOTAL", 2024, "es")).toMatch(/p\.p\./);
   });
 });
+
+import { groupDef } from "./cofogGroups";
+
+describe("group definitions", () => {
+  it("every published group (except inter-government transfers) has a definition in both languages", () => {
+    const meta = JSON.parse(readFileSync(new URL("../../public/data/meta.json", import.meta.url), "utf8")) as Meta;
+    const groups = meta.categories.filter((c) => c.level === 2);
+    expect(groups.length).toBeGreaterThan(60);
+    const missing = groups.filter((g) => !groupDef(g.code, "es") || !groupDef(g.code, "en")).map((g) => `${g.code} ${g.es}`);
+    expect(missing).toEqual([]);
+  });
+});

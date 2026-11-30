@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import type { CoreData } from "../data";
 import { fmtDate, useLang, useT } from "../i18n";
 
@@ -11,6 +12,15 @@ export function MethodSection({ data }: { data: CoreData }) {
   const y0 = m.spain.years[0], y1 = m.spain.years[1];
   const prov = m.spain.provisional.join(", ");
   const eu = m.vintage.eurostat_updated.gov_10a_exp;
+  const [open, setOpen] = useState(() => location.hash === "#metodologia");
+  useEffect(() => {
+    const f = () => { if (location.hash === "#metodologia") setOpen(true); };
+    addEventListener("hashchange", f);
+    // Los enlaces a #metodologia (pie, barra) la abren aunque el hash no cambie.
+    const click = (e: MouseEvent) => { const a = (e.target as HTMLElement).closest?.('a[href="#metodologia"]'); if (a) setOpen(true); };
+    document.addEventListener("click", click);
+    return () => { removeEventListener("hashchange", f); document.removeEventListener("click", click); };
+  }, []);
   const sources: { label: string; url?: string }[] = [
     { label: es ? "IGAE · Gasto de las Administraciones Públicas por funciones (COFOG)" : "IGAE · General government spending by function (COFOG)", url: m.sources.igae_cofog?.page },
     { label: "Eurostat · gov_10a_exp (COFOG)", url: "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table" },
@@ -22,8 +32,16 @@ export function MethodSection({ data }: { data: CoreData }) {
 
   return (
     <section id="metodologia" className="chapter method" aria-labelledby="metodologia-h">
-      <h2 id="metodologia-h" className="display">{t.sec.metodologia.titulo}</h2>
-      <div className="prose">
+      <div className="method-head">
+        <h2 id="metodologia-h" className="display">{t.sec.metodologia.titulo}</h2>
+        <button type="button" className="toggle" aria-expanded={open} aria-controls="metodologia-body"
+          aria-label={open ? t.ficha.ocultar : t.ficha.mostrar} title={open ? t.ficha.ocultar : t.ficha.mostrar} onClick={() => setOpen((o) => !o)}>
+          <svg viewBox="0 0 20 20" aria-hidden="true">{open
+            ? <path d="M5 5l10 10M15 5 5 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            : <path d="M10 4v12M4 10h12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />}</svg>
+        </button>
+      </div>
+      <div className="prose" id="metodologia-body" hidden={!open}>
         {es ? <>
           <h3>Qué se mide</h3>
           <p>El <b>gasto total de las Administraciones Públicas</b> según la contabilidad nacional europea (SEC 2010): Estado, comunidades autónomas, entidades locales y fondos de la Seguridad Social, <b>consolidado</b>, es decir, sin contar dos veces el dinero que se transfieren entre sí. No es el presupuesto ni su ejecución, ni la contratación pública. Los ingresos, el déficit y la deuda quedan fuera; los intereses de la deuda sí son gasto.</p>

@@ -78,8 +78,8 @@ export function Opening({ data }: { data?: CoreData }) {
   const yLabel = `${y}${s.isProvisional(y) ? ` (${t.provisional})` : ""}`;
   const pctGdp = s.value("TOTAL", y, "pct_gdp");
   const realPc = s.value("TOTAL", y, "real_pc");
-  const chPrev = s.change("TOTAL", y - 1, y, "real");
-  const ch19 = y > 2019 ? s.change("TOTAL", 2019, y, "real") : null;
+  const CMP = 2018; // año de comparación de la apertura
+  const chPrev = y > CMP ? s.change("TOTAL", CMP, y, "real") : null;
   const secs = ((y % 4 === 0 && y % 100 !== 0) || y % 400 === 0 ? 366 : 365) * 86400;
   const perSecond = (total * 1e6) / secs;
 
@@ -99,13 +99,9 @@ export function Opening({ data }: { data?: CoreData }) {
       <dl className="stats">
         {pctGdp != null && <div><dt>{t.apertura.pib}</dt><dd className="display">{pct(pctGdp, lang)}</dd></div>}
         {realPc != null && <div><dt>{t.apertura.porHab(base)}</dt><dd className="display">{eur(realPc, lang)}</dd></div>}
-        {chPrev != null && <div><dt>{t.apertura.frente(y - 1)}</dt><dd className="display">{signed(chPrev, lang)}{lang === "es" ? " %" : "%"}</dd></div>}
+        {chPrev != null && <div><dt>{t.apertura.frente(CMP)}</dt><dd className="display">{signed(chPrev, lang)}{lang === "es" ? " %" : "%"}</dd></div>}
         <div><dt>{t.apertura.porSegundo}</dt><dd className="display">{eur(Math.round(perSecond / 100) * 100, lang)}</dd></div>
       </dl>
-      {ch19 != null && <p className="since">{t.apertura.desde(`${signed(ch19, lang)}${lang === "es" ? " %" : "%"}`, 2019)}</p>}
-      <a className="to-a" href="#en-que">{t.apertura.verDestino}
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-      </a>
     </section>
   );
 }

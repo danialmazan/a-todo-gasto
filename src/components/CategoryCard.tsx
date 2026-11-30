@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { Europe, Meta } from "../data";
 import { useLazy } from "../data";
 import { useLang, useT } from "../i18n";
@@ -6,6 +7,9 @@ import { num, pp, signed } from "../lib/format";
 import { fmtMetric } from "../lib/fmtMetric";
 import { europeValue, METRICS, type SpainSeries } from "../lib/metrics";
 import { CatIcon, ProvisionalTag } from "./ui";
+import { CatLink } from "./CatModal";
+import { groupDef } from "../lib/cofogGroups";
+import { pct } from "../lib/format";
 
 function Sparkline({ points, year, provisional }: { points: { year: number; value: number }[]; year: number; provisional: (y: number) => boolean }) {
   if (points.length < 2) return null;
@@ -30,10 +34,11 @@ function Sparkline({ points, year, provisional }: { points: { year: number; valu
   );
 }
 
-export function CategoryCard({ code, year, s, meta, onClose }: {
-  code: string; year: number; s: SpainSeries; meta: Meta; onClose?: () => void;
+export function CategoryCard({ code, year, s, meta, onClose, showChildren = false }: {
+  code: string; year: number; s: SpainSeries; meta: Meta; onClose?: () => void; showChildren?: boolean;
 }) {
   const t = useT(), lang = useLang();
+  const hid = useId();
   const base = meta.base_year;
   const cat = meta.categories.find((c) => c.code === code);
   const official = cat ? cat[lang] : code;
@@ -49,22 +54,23 @@ export function CategoryCard({ code, year, s, meta, onClose }: {
   const esEu = eu ? europeValue(eu, "ES", code, ref, "pct_gdp") : null;
   const ue = eu ? europeValue(eu, "EU27_2020", code, ref, "pct_gdp") : null;
 
-  const changes = [year - 1, 2019, 2007, s.years[0]].filter((y, i, a) => y < year && s.years.includes(y) && a.indexOf(y) === i);
+  const changes = [year - 1, 2018, 2007, s.years[0]].filter((y, i, a) => y < year && s.years.includes(y) && a.indexOf(y) === i);
   const shareNow = s.value(code, year, "pct_total");
 
   return (
-    <aside className="card" aria-labelledby="card-h" style={{ ["--cat" as string]: colorVar(code) }}>
+    <aside className="card" aria-labelledby={hid} style={{ ["--cat" as string]: colorVar(code) }}>
       <header className="card-h">
         <span className="ic" style={{ color: colorVar(code) }}><CatIcon code={code} /></span>
         <div>
-          <h3 id="card-h">{name}</h3>
-          {parentName && <p className="soft small">{t.ficha.parteDe(parentName)}</p>}
+          <h3 id={hid}>{name}</h3>
+          {parentName && div && <p className="soft small">{t.ficha.parteDe("")}<CatLink code={div}>{parentName}</CatLink></p>}
           {code !== "TOTAL" && official !== name && <p className="soft small">{t.ficha.oficial}: {official}</p>}
         </div>
         {onClose && <button type="button" className="x" onClick={onClose} aria-label={t.ficha.cerrar}>×</button>}
       </header>
       {info && !isGroup && <p className="def">{info.def[lang]}</p>}
       {info?.note && !isGroup && <p className="note">{info.note[lang]}</p>}
+      {isGroup && groupDef(code, lang) && <p className="def">{groupDef(code, lang)}</p>}
       {code === "TOTAL" && <p className="def">{t.apertura.explica}</p>}
 
       <h4>{t.ficha.cifras(String(year))} {s.isProvisional(year) && <ProvisionalTag />}</h4>
@@ -79,21 +85,44 @@ export function CategoryCard({ code, year, s, meta, onClose }: {
 
       {changes.length > 0 && <>
         <h4>{t.ficha.cambios}</h4>
-        <dl className="changes">
-          {changes.map((y0) => {
-            const c = s.change(code, y0, year, "real");
-            const sh0 = s.value(code, y0, "pct_total");
-            return (
-              <div key={y0}>
-                <dt>{t.ficha.frente(y0)}</dt>
-                <dd>{c == null ? "–" : `${signed(c, lang)}${lang === "es" ? " %" : "%"}`}
-                  {code !== "TOTAL" && shareNow != null && sh0 != null && <span className="soft sub-dd">{t.ficha.peso}: {pp(shareNow - sh0, lang)}</span>}
-                </dd>
-              </div>
-            );
-          })}
-        </dl>
+        <table className="changes-t">
+          <thead><tr><th scope="col">{t.ficha.desdeCol}</th><th scope="col">{t.ficha.realCol}</th><th scope="col">{t.ficha.pibCol}</th>{code !== "TOTAL" && <th scope="col">{t.ficha.pesoCol}</th>}</tr></thead>
+          <tbody>
+            {changes.map((y0) => {
+              const c = s.change(code, y0, year, "real");
+              const g0 = s.value(code, y0, "pct_gdp"), g1 = s.value(code, year, "pct_gdp");
+              const sh0 = s.value(code, y0, "pct_total");
+              return (
+                <tr key={y0}>
+                  <th scope="row">{y0}</th>
+                  <td>{c == null ? "–" : `${signed(c, lang)}${lang === "es" ? " %" : "%"}`}</td>
+                  <td>{g0 == null || g1 == null ? "–" : pp(g1 - g0, lang, Math.abs(g1 - g0) < 1 ? 2 : 1)}</td>
+                  {code !== "TOTAL" && <td>{shareNow == null || sh0 == null ? "–" : pp(shareNow - sh0, lang)}</td>}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        <p className="small soft">{t.ficha.cambiosNota}</p>
       </>}
+      {showChildren && !isGroup && (() => {
+        const kids = meta.categories.filter((c) => (code === "TOTAL" ? c.level === 1 : c.parent === code))
+          .map((c) => ({ c: c.code, v: s.nominal(c.code, year) ?? 0 })).filter((k) => k.v > 0).sort((a, b) => b.v - a.v);
+        const tot = s.nominal(code, year) ?? 1;
+        if (!kids.length) return null;
+        return <>
+          <h4>{t.ficha.subcategorias(year)}</h4>
+          <ul className="kids">
+            {kids.map((k) => (
+              <li key={k.c}>
+                <CatLink code={k.c}>{shortName(k.c, lang, meta.categories.find((x) => x.code === k.c)?.[lang] ?? k.c)}</CatLink>
+                <span className="bar"><i style={{ width: `${(100 * k.v) / kids[0].v}%`, background: colorVar(k.c) }} /></span>
+                <span className="v">{pct((100 * k.v) / tot, lang, 1)}</span>
+              </li>
+            ))}
+          </ul>
+        </>;
+      })()}
 
       <h4>{t.ficha.ue(ref)}</h4>
       {esEu != null && ue != null ? (

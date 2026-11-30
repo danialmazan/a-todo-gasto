@@ -28,7 +28,7 @@ const T = {
     pib: `${(100 * total / gdp).toFixed(1)}% of GDP`, src: "Data: IGAE and Eurostat" },
 };
 const font = (p) => `file://${root}node_modules/@fontsource-variable/${p}`;
-const logo = `<svg viewBox="0 0 48 48" width="64" height="64"><path d="M30 10.5a14 14 0 1 0 0 27" fill="none" stroke="#171C3A" stroke-width="5.2" stroke-linecap="round"/><path d="M9 20.5h13c6 0 9-4 15-4h7" fill="none" stroke="#5B2D93" stroke-width="3.6" stroke-linecap="round"/><path d="M9 20.5h13c6 0 9 1 15 1h7" fill="none" stroke="#D9363E" stroke-width="3.6" stroke-linecap="round"/><path d="M9 27.5h13c6 0 9 1 15 1h7" fill="none" stroke="#66707F" stroke-width="3.6" stroke-linecap="round"/><path d="M9 27.5h13c6 0 9 4 15 4h7" fill="none" stroke="#CF6410" stroke-width="3.6" stroke-linecap="round"/></svg>`;
+const logo = `<svg viewBox="0 0 48 48" width="64" height="64"><path d="M30 10.5a14 14 0 1 0 0 27" fill="none" stroke="#171C3A" stroke-width="5.2" stroke-linecap="round"/><path d="M9 20.5h11c4.5 0 7-3.5 11-3.5h5" fill="none" stroke="#5B2D93" stroke-width="3.6" stroke-linecap="round"/><path d="M9 20.5h11c4.5 0 7 1 11 1h5" fill="none" stroke="#D9363E" stroke-width="3.6" stroke-linecap="round"/><path d="M9 27.5h11c4.5 0 7 1 11 1h5" fill="none" stroke="#66707F" stroke-width="3.6" stroke-linecap="round"/><path d="M9 27.5h11c4.5 0 7 3.5 11 3.5h5" fill="none" stroke="#CF6410" stroke-width="3.6" stroke-linecap="round"/></svg>`;
 
 function page(lang) {
   const t = T[lang];

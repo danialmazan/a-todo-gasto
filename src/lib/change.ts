@@ -22,4 +22,4 @@ export function decompose(start: Record<string, number>, end: Record<string, num
   return { totalStart: t0, totalEnd: t1, delta: dt, rel: t0 ? (100 * dt) / t0 : null, nearZero: small, rows };
 }
 
-export const PRESET_STARTS = [1995, 2000, 2007, 2010, 2014, 2019, 2020];
+export const PRESET_STARTS = [1995, 2000, 2007, 2010, 2014, 2018, 2020];

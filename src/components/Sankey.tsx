@@ -62,12 +62,12 @@ export function Sankey(p: SankeyProps) {
         })}
         {/* partículas: solo flujos destacados (o todos si no hay foco) */}
         {!reduce && ribbons.filter((r) => r.from === "TOTAL" && (!focus || r.code === focus.slice(0, 4))).map((r) => {
-          const n = Math.max(1, Math.min(9, Math.round(r.h / 16)));
+          const n = Math.max(3, Math.min(28, Math.round(r.h / 5)));
           return Array.from({ length: n }, (_, i) => {
-            const dur = 2.4 + ((i * 7) % 5) * 0.25;
+            const dur = 2.6 + ((i * 7) % 9) * 0.2;
             return (
               <circle key={`${r.code}-${i}`} r={1.7} fill={colorVar(r.code)} className="particle"
-                transform={`translate(0 ${((i % 3) - 1) * Math.min(r.h * 0.28, 9)})`}>
+                transform={`translate(0 ${(((i * 0.618) % 1) - 0.5) * r.h * 0.8})`}>
                 <animateMotion dur={`${dur}s`} begin={`${-(i / n) * dur}s`} repeatCount="indefinite" path={r.mid} />
               </circle>
             );

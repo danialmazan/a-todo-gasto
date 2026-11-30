@@ -14,17 +14,18 @@ const sgn = (v: number, l: Lang, d = 1) => `${signed(v, l, d)}${l === "es" ? " %
 /** Cierra una frase sin duplicar el punto de «p.p.». */
 const end = (t: string) => (t.endsWith(".") ? t : `${t}.`);
 const list = (xs: string[], l: Lang) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} ${l === "es" ? "y" : "and"} ${xs[xs.length - 1]}`);
-const name = (cats: Category[], c: string, l: Lang) => shortName(c, l, cats.find((x) => x.code === c)?.[l] ?? c);
+/** Nombre con marca [[código|nombre]]: la interfaz lo convierte en enlace a la ficha (RichText). */
+const name = (cats: Category[], c: string, l: Lang) => `[[${c}|${shortName(c, l, cats.find((x) => x.code === c)?.[l] ?? c)}]]`;
 const gname = (geos: GeoInfo[], g: string, l: Lang) => geos.find((x) => x.code === g)?.[l] ?? g;
 
 /** A · Reparto de cada 100 € y cambio real desde 2019. */
 export function insightWhat(s: SpainSeries, cats: Category[], y: number, l: Lang): string {
   const top = [...DIVISIONS].map((c) => ({ c, v: s.value(c, y, "pct_total") ?? 0 })).sort((a, b) => b.v - a.v).slice(0, 3);
-  const parts = top.map((t, i) => (i === 0 ? `${name(cats, t.c, l)} ${l === "es" ? "recibió" : "received"} ${num(t.v, l, 1)} €` : `${name(cats, t.c, l)}, ${num(t.v, l, 1)}`));
+  const parts = top.map((t, i) => (i === 0 ? `${name(cats, t.c, l)} ${l === "es" ? "recibió" : "received"} ${l === "es" ? `${num(t.v, l, 0)} €` : `€${num(t.v, l, 0)}`}` : `${name(cats, t.c, l)}, ${num(t.v, l, 0)}`));
   const head = l === "es"
     ? `En ${y}, de cada 100 € de gasto público, ${list(parts, l)}.`
     : `In ${y}, out of every €100 of public spending, ${list(parts, l)}.`;
-  const base = 2019;
+  const base = 2018;
   if (y <= base || !s.years.includes(base)) return head;
   const ch = [...DIVISIONS].map((c) => ({ c, v: s.change(c, base, y, "real") })).filter((d) => d.v != null) as { c: string; v: number }[];
   ch.sort((a, b) => b.v - a.v);

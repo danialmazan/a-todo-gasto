@@ -10,4 +10,6 @@ for (const g of meta.geos) {
   copyFileSync(new URL(`../node_modules/circle-flags/flags/${code}.svg`, import.meta.url), new URL(`${code}.svg`, out));
   n++;
 }
+copyFileSync(new URL("../node_modules/circle-flags/flags/european_union.svg", import.meta.url), new URL("eu.svg", out));
+n++;
 console.log(`${n} banderas copiadas a public/flags`);

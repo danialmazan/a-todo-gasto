@@ -7,6 +7,7 @@ import { useMedia, usePlayback, useReducedMotion, useTween } from "../lib/hooks"
 import { SpainSeries } from "../lib/metrics";
 import { groupSmall, type FlowItem } from "../lib/sankey";
 import { useParam } from "../lib/url";
+import { RichText } from "./CatModal";
 import { insightWhat } from "../lib/insights";
 import { CategoryCard } from "./CategoryCard";
 import { Hundred } from "./Hundred";
@@ -79,7 +80,7 @@ export function WhatSection({ data }: { data: CoreData }) {
   return (
     <section id="en-que" className="chapter" aria-labelledby="en-que-h">
       <h2 id="en-que-h" className="display">{t.sec["en-que"].titulo}</h2>
-      <p className="insight" aria-live="polite">{insightWhat(s, data.meta.categories, year, lang)}</p>
+      <p className="insight" aria-live="polite"><RichText text={insightWhat(s, data.meta.categories, year, lang)} /></p>
       <p className="lede">{wide ? t.a.intro : t.a.introMovil}</p>
       <div className="controls">
         <YearControl years={s.years} year={year} onChange={setYear} playing={playing} onToggle={togglePlay} />
@@ -100,7 +101,6 @@ export function WhatSection({ data }: { data: CoreData }) {
           )}
           <ChartActions file="en-que" meta={{ title, subtitle: `${t.m[metric].label}${cat ? ` · ${labels[cat] ?? cat}` : ""}`, source: t.share.srcEs, section: "en-que" }}
             csv={() => [["cofog", lang === "es" ? "función" : "function", ...METRICS], ...data.meta.categories.filter((c) => s.nominal(c.code, year) != null).map((c) => [c.code, c[lang], ...METRICS.map((m) => s.value(c.code, year, m))])]} />
-          <p className="note">{metric === "real" ? t.a.escala.real(base) : t.a.escala[metric === "c100" ? "c100" : metric === "pct_gdp" ? "pct_gdp" : "real_pc"]} {t.m[metric].desc(base)}</p>
         </figure>
         <CategoryCard code={cat || "TOTAL"} year={year} s={s} meta={data.meta} onClose={cat ? () => setCat("") : undefined} />
       </div>

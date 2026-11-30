@@ -21,7 +21,7 @@ function useThemeHex(): Record<string, [number, number, number]> {
       const h = String(ctx.fillStyle).replace("#", "");
       return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)) as [number, number, number];
     };
-    return Object.fromEntries(["--panel", "--hm-more", "--hm-less", ...DIVISIONS.map((d) => `--c${d.slice(2)}`)].map((v) => [v, hex(v)]));
+    return Object.fromEntries(["--panel", "--ink", "--hm-more", "--hm-less", ...DIVISIONS.map((d) => `--c${d.slice(2)}`)].map((v) => [v, hex(v)]));
   };
   const [c, setC] = useState(read);
   useEffect(() => {
@@ -38,6 +38,8 @@ const textFor = (bg: number[]) => { const L = lum(bg); return (L + 0.05) / 0.05 
 
 /** C4 · Mapa de calor países × funciones. En modo «valor» el color se normaliza por columna (cada función
  *  tiene magnitudes muy distintas); en modo diferencia, escala divergente centrada en la referencia. */
+const COLS = [...DIVISIONS, "TOTAL"] as const;
+
 export function Heatmap({ s, geos, cats, year, metric, diff, selected, selectedCode, onCell }: {
   s: EuropeSeries; geos: GeoInfo[]; cats: Category[]; year: number; metric: Exclude<EuMetric, "index">; diff: DiffRef;
   selected: string[]; selectedCode: string; onCell: (geo: string, code: string) => void;
@@ -48,7 +50,7 @@ export function Heatmap({ s, geos, cats, year, metric, diff, selected, selectedC
   const v = (g: string, c: string) => s.value(g, c, year, metric);
   const ref = (c: string) => (diff === "none" ? null : v(diff, c));
   const rows = [...countries].sort((a, b) => (v(b, sortBy) ?? -Infinity) - (v(a, sortBy) ?? -Infinity));
-  const colStats = Object.fromEntries(DIVISIONS.map((c) => {
+  const colStats = Object.fromEntries(COLS.map((c) => {
     const vals = countries.map((g) => v(g, c)).filter((x): x is number => x != null);
     const r = ref(c);
     const maxAbs = r == null ? 0 : Math.max(...vals.map((x) => Math.abs(x - r)), 1e-9);
@@ -60,10 +62,10 @@ export function Heatmap({ s, geos, cats, year, metric, diff, selected, selectedC
     if (x == null) return null;
     const st = colStats[c], r = ref(c);
     if (r != null) return mix(theme[x >= r ? "--hm-more" : "--hm-less"], theme["--panel"], Math.max(0.04, Math.abs(x - r) / st.maxAbs));
-    return mix(theme[`--c${c.slice(2)}`], theme["--panel"], Math.max(0.06, (x - st.min) / (st.max - st.min || 1)));
+    return mix(c === "TOTAL" ? theme["--ink"] : theme[`--c${c.slice(2)}`], theme["--panel"], Math.max(0.06, (x - st.min) / (st.max - st.min || 1)));
   };
   const cellStyle = (g: string, c: string) => { const bg = cellBg(g, c); return bg ? { background: `rgb(${bg.join(",")})`, color: textFor(bg) } : undefined; };
-  const label = (c: string) => shortName(c, lang, cats.find((x) => x.code === c)?.[lang] ?? c);
+  const label = (c: string) => (c === "TOTAL" ? t.c.total : shortName(c, lang, cats.find((x) => x.code === c)?.[lang] ?? c));
   const cell = (g: string, c: string) => {
     const x = v(g, c), r = ref(c);
     if (x == null) return "–";
@@ -77,8 +79,8 @@ export function Heatmap({ s, geos, cats, year, metric, diff, selected, selectedC
         <thead>
           <tr>
             <th scope="col" className="corner">{t.c.pais}</th>
-            {DIVISIONS.map((c) => (
-              <th key={c} scope="col" aria-sort={sortBy === c ? "descending" : undefined}>
+            {COLS.map((c) => (
+              <th key={c} scope="col" className={c === "TOTAL" ? "tot" : undefined} aria-sort={sortBy === c ? "descending" : undefined}>
                 <button type="button" onClick={() => setSortBy(c)} title={t.c.ordenar(label(c))} className={sortBy === c ? "on" : undefined}>
                   <span style={{ color: colorVar(c) }}><CatIcon code={c} /></span>
                   <span className="hl">{label(c)}</span>
@@ -91,14 +93,14 @@ export function Heatmap({ s, geos, cats, year, metric, diff, selected, selectedC
           {aggRow && (
             <tr className="agg">
               <th scope="row"><Flag geo={geos.find((g) => g.code === AGG)} size={16} /> {geoName(geos, AGG, lang)}</th>
-              {DIVISIONS.map((c) => <td key={c}>{cell(AGG, c)}</td>)}
+              {COLS.map((c) => <td key={c} className={c === "TOTAL" ? "tot" : undefined}>{cell(AGG, c)}</td>)}
             </tr>
           )}
           {rows.map((g) => (
             <tr key={g} className={`${g === "ES" ? "es" : ""}${selected.includes(g) ? " sel" : ""}`}>
               <th scope="row"><Flag geo={geos.find((x) => x.code === g)} size={16} /> {geoName(geos, g, lang)}</th>
-              {DIVISIONS.map((c) => (
-                <td key={c} className={selectedCode === c ? "col-sel" : undefined} style={cellStyle(g, c)}>
+              {COLS.map((c) => (
+                <td key={c} className={[selectedCode === c ? "col-sel" : "", c === "TOTAL" ? "tot" : ""].join(" ").trim() || undefined} style={cellStyle(g, c)}>
                   <button type="button" onClick={() => onCell(g, c)} aria-label={`${geoName(geos, g, lang)}, ${label(c)}: ${cell(g, c)}`}>{cell(g, c)}</button>
                 </td>
               ))}
@@ -107,7 +109,7 @@ export function Heatmap({ s, geos, cats, year, metric, diff, selected, selectedC
         </tbody>
       </table>
       <ChartActions file="mapa" table={false} meta={{ title: t.c.c4, subtitle: String(year), source: t.share.srcEu, section: "europa" }}
-        csv={() => [[t.c.pais, ...DIVISIONS.map(label)], ...[AGG, ...rows].map((g) => [geoName(geos, g, lang), ...DIVISIONS.map((c) => v(g, c))])]} />
+        csv={() => [[t.c.pais, ...COLS.map(label)], ...[AGG, ...rows].map((g) => [geoName(geos, g, lang), ...COLS.map((c) => v(g, c))])]} />
     </div>
   );
 }

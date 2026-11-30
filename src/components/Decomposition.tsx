@@ -8,6 +8,7 @@ import { useWidth } from "../lib/hooks";
 import type { MetricId, SpainSeries } from "../lib/metrics";
 import { linear } from "./charts";
 import { ChartActions } from "./ChartActions";
+import { useCatOpen } from "./CatModal";
 
 
 export type DecoMetric = Extract<MetricId, "real" | "nominal" | "pct_gdp">;
@@ -18,6 +19,7 @@ export function Decomposition({ s, cats, from, to, metric, view }: {
 }) {
   const t = useT(), lang = useLang();
   const [ref, width] = useWidth<HTMLDivElement>();
+  const openCat = useCatOpen();
   const narrow = width < 600;
   const label = (c: string) => shortName(c, lang, cats.find((x) => x.code === c)?.[lang] ?? c);
   const r = useMemo(() => {
@@ -71,7 +73,7 @@ export function Decomposition({ s, cats, from, to, metric, view }: {
   return (
     <div className="deco" ref={ref} data-chart="cambio">
       <p className="deco-sum">{summary}</p>
-      <svg viewBox={`0 0 ${W} ${H}`} className="chart-svg deco-svg" role="img" aria-label={summary}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="chart-svg deco-svg" role="group" aria-label={summary}>
         <line x1={zero} x2={zero} y1={0} y2={H - 8} className="zero-line" />
         {rows.map((row, i) => {
           const yy = i * rowH, v = barVal(row);
@@ -84,7 +86,9 @@ export function Decomposition({ s, cats, from, to, metric, view }: {
               {(() => {
                 const lines = wrapName(label(row.code), Math.floor((nameW - 30) / 7));
                 return (
-                  <text className="deco-name" x={22} y={yy + rowH / 2 + 4.5 - (lines.length - 1) * 7}>
+                  <text className="deco-name cat-link-svg" x={22} y={yy + rowH / 2 + 4.5 - (lines.length - 1) * 7}
+                    role="button" tabIndex={0} aria-label={label(row.code)} onClick={() => openCat?.(row.code)}
+                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCat?.(row.code); } }}>
                     {lines.map((ln, k) => <tspan key={k} x={22} dy={k ? 14 : 0}>{ln}</tspan>)}
                   </text>
                 );
