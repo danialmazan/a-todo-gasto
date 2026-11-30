@@ -167,6 +167,10 @@ Referencia original (fase 2): **página de bocetos estática** con 2–3 variant
 - No inventar ni interpolar datos. Cada cifra mostrada debe poder trazarse a una fuente oficial descargada.
 - Neutralidad política: descripciones, no juicios; correlaciones, no causas; más gasto ≠ mejores servicios.
 
-## 9. Estado (2026-11-29)
+## 9. Estado (2026-11-30)
 
-Fases 0–8 implementadas en local (sin publicar). Pendiente de revisión por Daniel: definiciones de las funciones (`src/lib/cofog.ts`) y advertencias (`src/lib/caveats.ts`). Actualizar datos cuando IGAE publique 2025P (`npm run data:refresh`). Extensiones sin hacer: B3, treemap, Sankeys lado a lado, D2, CCAA, legislatura como periodo.
+Publicado el 30-11-2026 en https://danielalmazan.com/a-todo-gasto/ (ES) y `/en/`, desde el repositorio público `danialmazan/a-todo-gasto` (GitHub Pages vía Actions, `.github/workflows/pages.yml`: tests, build y deploy en cada push a `main`). Datos: IGAE 1995–2025P (publicación del 30-11-2026) y Eurostat. En el catálogo de danielalmazan.com: tarjeta en «Otros» (Población y economía) y proyecto destacado principal (ver `../Web/deployment/README.md`).
+
+Actualizar datos: `npm run data:refresh`, revisar `reports/validation.md`, `npm test`, commit y push (el push publica). Al actualizar, la fecha de la tarjeta del catálogo se mueve con `audit_publication_dates.py` en `../Web`.
+
+Pendiente de revisión por Daniel: definiciones de las funciones (`src/lib/cofog.ts`) y advertencias (`src/lib/caveats.ts`). Extensiones sin hacer: B3, treemap, Sankeys lado a lado, D2, CCAA, legislatura como periodo.
