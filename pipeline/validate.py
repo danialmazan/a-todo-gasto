@@ -86,8 +86,13 @@ def run_all(ig, es_macro, es_metrics, eu, tables, base, divisions) -> Report:
         r.warnings.append(f"Eurostat: {gaps} pares país-año con TOTAL pero sin alguna división (se muestran como 'sin dato').")
 
     # 3. IGAE vs Eurostat (España, MIO_NAC)
+    # El último año común puede diferir si IGAE ha publicado una revisión (p. ej. 2024P → 2024A)
+    # que Eurostat aún no ha incorporado: eso es un aviso. Los años anteriores deben coincidir.
     es = eu["ES"]["values"]
-    maxdiff = 0.0
+    igae_last = max(iv["TOTAL"])
+    eu_last = max(es["TOTAL"])
+    common_last = min(igae_last, eu_last)
+    maxdiff = maxdiff_last = 0.0
     for c in sorted(iv):
         if c not in es:
             continue
@@ -96,14 +101,20 @@ def run_all(ig, es_macro, es_metrics, eu, tables, base, divisions) -> Report:
             if e is None:
                 continue
             diff = v - e
-            maxdiff = max(maxdiff, abs(diff))
+            if y == common_last:
+                maxdiff_last = max(maxdiff_last, abs(diff))
+            else:
+                maxdiff = max(maxdiff, abs(diff))
             if abs(diff) > 0.5 or c in ("TOTAL",) + tuple(divisions):
                 r.igae_vs_eurostat.append([y, c, v, e, round(diff, 1),
                                            round(100 * diff / e, 3) if e else ""])
-    r.add("IGAE = Eurostat MIO_NAC (España)", maxdiff <= TOL_SUM,
+    r.add(f"IGAE = Eurostat MIO_NAC (España, hasta {common_last - 1})", maxdiff <= TOL_SUM,
           f"diferencia máxima {maxdiff:.1f} M€")
-    igae_last = max(iv["TOTAL"])
-    eu_last = max(es["TOTAL"])
+    if maxdiff_last > TOL_SUM:
+        tot_i, tot_e = iv["TOTAL"].get(common_last), es["TOTAL"].get(common_last)
+        r.warnings.append(
+            f"{common_last}: IGAE (revisado) ≠ Eurostat (versión anterior) para España; diferencia máxima "
+            f"{maxdiff_last:.0f} M€ por partida, total {tot_i - tot_e:+.0f} M€. Ver reports/igae_vs_eurostat.csv.")
     if igae_last != eu_last:
         r.warnings.append(f"Último año IGAE {igae_last} ≠ Eurostat {eu_last} para España.")
 

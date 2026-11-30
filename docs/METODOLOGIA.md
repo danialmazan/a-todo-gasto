@@ -63,6 +63,7 @@ Entre los años `a` y `b`, en la métrica elegida (real por defecto):
 - 1999 en adelante: idénticas en la versión auditada.
 - 1995–1998: Eurostat MIO_EUR usa tipos ECU (≈ +2%); MIO_NAC coincide con IGAE. Por eso usamos MIO_NAC.
 - Tras la publicación de IGAE 2025P puede haber revisiones de años anteriores aún no recogidas por Eurostat. El pipeline genera `reports/igae_vs_eurostat.csv` y la metodología lo explica.
+- Publicación de IGAE del 30-11-2026 (1995–2025P): 1995–2023 siguen idénticos a Eurostat; 2024 pasa de provisional a definitivo y se reclasifica entre grupos (p. ej. GF0101 +6.572 M€, GF0106 −4.153 M€, GF0409 −1.817 M€), con el total casi igual (+121 M€, +0,02 %). Eurostat aún tiene la versión anterior de 2024, así que en las secciones europeas (C, D) España 2024 usa esa versión. La validación exige coincidencia exacta hasta el penúltimo año común y deja el último como aviso.
 
 ## 7. Contexto político e interpretación
 

@@ -89,8 +89,14 @@ describe("europe series", () => {
   const eu = JSON.parse(readFileSync(new URL("../../public/data/europe.json", import.meta.url), "utf8")) as Europe;
   const meta = JSON.parse(readFileSync(new URL("../../public/data/meta.json", import.meta.url), "utf8")) as Meta;
   const s = new EuropeSeries(eu, meta.geos);
-  it("Eurostat Spain matches IGAE Spain (same vintage)", () => {
-    expect(eu.geos.ES.nominal.TOTAL[eu.years.indexOf(2024)]).toBe(spain.nominal.TOTAL[spain.years.indexOf(2024)]);
+  it("Eurostat Spain matches IGAE Spain (exact before the last common year, ≤0.5 % in it)", () => {
+    const e = (y: number) => eu.geos.ES.nominal.TOTAL[eu.years.indexOf(y)];
+    const esLast = Math.max(...eu.years.filter((y) => e(y) != null));
+    const last = Math.min(esLast, spain.years[spain.years.length - 1]);
+    const i = (y: number) => spain.nominal.TOTAL[spain.years.indexOf(y)];
+    for (let y = 1999; y < last; y++) expect(e(y)).toBe(i(y));
+    // El último año común puede estar revisado en IGAE y aún no en Eurostat.
+    expect(Math.abs(e(last)! / i(last)! - 1)).toBeLessThan(0.005);
   });
   it("ranking excludes aggregates, sorts descending and never turns missing into zero", () => {
     const r = s.ranking("TOTAL", 2024, "pct_gdp");

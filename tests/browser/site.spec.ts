@@ -1,5 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
+
+// Último total de España según los datos exportados (cambia con cada publicación de IGAE).
+const spain = JSON.parse(readFileSync(new URL("../../public/data/spain.json", import.meta.url), "utf8"));
+const lastTotal = (spain.nominal.TOTAL[spain.years.length - 1] as number).toLocaleString("es-ES", { useGrouping: "always" } as Intl.NumberFormatOptions);
 
 // Pruebas herméticas: sin scripts externos (pie de danielalmazan.com, analítica).
 test.beforeEach(async ({ page }) => {
@@ -18,7 +23,7 @@ test("opening shows the total and key figures without errors", async ({ page }) 
   const errs = errors(page);
   await page.goto("./");
   await expect(page.getByRole("heading", { level: 1, name: "A todo gasto" })).toBeVisible();
-  await expect(page.locator(".banded")).toHaveAttribute("aria-label", /725\.001 millones de euros/);
+  await expect(page.locator(".banded")).toHaveAttribute("aria-label", new RegExp(`${lastTotal.replace(".", "\\.")} millones de euros`));
   await expect(page.locator(".stats")).toContainText("del PIB");
   expect(errs).toEqual([]);
 });

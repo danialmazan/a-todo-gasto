@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T15:36:13+00:00",
+  "generated_at": "2026-11-30T15:43:59+00:00",
   "eurostat": {
     "gov_10a_exp": {
       "table": "gov_10a_exp",
@@ -137,7 +137,7 @@
       "url": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadNacional/Publicaciones/Documents/AAPP_A/COFOG_A_AAPP.xlsx",
       "page": "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadNacional/Publicaciones/Paginas/iacogofseries.aspx",
       "file": "data/raw/igae/COFOG_A_AAPP.xlsx",
-      "bytes": 530015
+      "bytes": 548238
     }
   }
 }
