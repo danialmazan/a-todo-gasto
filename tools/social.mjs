@@ -30,7 +30,7 @@ const T = {
 const font = (p) => `file://${root}node_modules/@fontsource-variable/${p}`;
 const logo = `<svg viewBox="0 0 48 48" width="64" height="64"><path d="M30 10.5a14 14 0 1 0 0 27" fill="none" stroke="#171C3A" stroke-width="5.2" stroke-linecap="round"/><path d="M9 20.5h11c4.5 0 7-3.5 11-3.5h5" fill="none" stroke="#5B2D93" stroke-width="3.6" stroke-linecap="round"/><path d="M9 20.5h11c4.5 0 7 1 11 1h5" fill="none" stroke="#D9363E" stroke-width="3.6" stroke-linecap="round"/><path d="M9 27.5h11c4.5 0 7 1 11 1h5" fill="none" stroke="#66707F" stroke-width="3.6" stroke-linecap="round"/><path d="M9 27.5h11c4.5 0 7 3.5 11 3.5h5" fill="none" stroke="#CF6410" stroke-width="3.6" stroke-linecap="round"/></svg>`;
 
-function page(lang) {
+function page(lang, safe = false) {
   const t = T[lang];
   return `<!doctype html><html lang="${lang}"><meta charset="utf-8"><style>
 @font-face{font-family:B;src:url(${font("bricolage-grotesque/files/bricolage-grotesque-latin-wdth-normal.woff2")});font-weight:200 800;font-stretch:75% 100%}
@@ -47,7 +47,9 @@ body{display:flex;flex-direction:column;justify-content:space-between;box-sizing
 .unit{font-family:B;font-weight:800;font-stretch:75%;font-size:9vh;line-height:.8}
 .foot{display:flex;justify-content:space-between;align-items:flex-end;font-size:3vh;color:#5B6178}
 .foot b{color:#171C3A}
-</style><body>
+/* Tarjeta del catálogo: en móvil se recorta a 2:1 desde el centro, así que todo el contenido va en la franja central. */
+body.safe{padding:13.9vh 5vw 13.4vh}body.safe .num{font-size:26vh}
+</style><body${safe ? ' class="safe"' : ""}>
 <div class="stripe">${Object.values(COL).map((c) => `<i style="background:${c}"></i>`).join("")}</div>
 <div><div class="top"><span class="title">A todo gasto</span>${logo}</div><p class="lema">${t.lema}</p></div>
 <div><p class="kicker">${t.kicker}</p><div class="fig"><span class="num">${t.fig}</span><span class="unit">${t.unit}</span></div></div>
@@ -57,9 +59,9 @@ body{display:flex;flex-direction:column;justify-content:space-between;box-sizing
 
 mkdirSync(`${root}.local/catalogue`, { recursive: true });
 mkdirSync(`${root}.local/social`, { recursive: true });
-const shot = (out, lang, w, h, scale) => {
+const shot = (out, lang, w, h, scale, safe = false) => {
   const html = `${root}.local/social/share-${lang}.html`;
-  writeFileSync(html, page(lang));
+  writeFileSync(html, page(lang, safe));
   execFileSync(chrome, ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files",
     `--force-device-scale-factor=${scale}`, `--window-size=${w},${h}`, "--virtual-time-budget=4000",
     `--screenshot=${root}${out}`, `file://${html}`], { stdio: "ignore" });
@@ -67,4 +69,4 @@ const shot = (out, lang, w, h, scale) => {
 };
 shot("public/social.png", "es", 1200, 630, 1);
 shot("public/social-en.png", "en", 1200, 630, 1);
-shot(".local/catalogue/a-todo-gasto-lead.png", "es", 1000, 600, 2);
+shot(".local/catalogue/a-todo-gasto-lead.png", "es", 1000, 600, 2, true);

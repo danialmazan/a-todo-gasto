@@ -73,7 +73,7 @@ Las siete métricas (real, % PIB, real por habitante, nominal, nominal por habit
 ## 3. Experiencia
 
 - **Formato (Q3):** explorador por secciones con divulgación progresiva. Cada sección abre con una frase-hallazgo generada de los datos; los controles avanzados quedan plegados.
-- **Idioma (Q1-c, Q11):** idioma del dispositivo si es ES/EN; si no, ES. URLs `/` (ES) y `/en/` (EN); la detección solo actúa en la primera visita a `/`, sin redirigir enlaces compartidos. Al cambiar de idioma se conservan selecciones y vista. El nombre "A todo gasto" no se traduce; el lema sí (p. ej. "Where Spain's public money goes").
+- **Idioma (Q1-c, Q11):** ES por defecto, sea cual sea el idioma del dispositivo (cambio del 30-11-2026; antes se detectaba). URLs `/` (ES) y `/en/` (EN), con el selector ES/EN en la cabecera. Al cambiar de idioma se conservan selecciones y vista. El nombre "A todo gasto" no se traduce; el lema sí (p. ej. "Where Spain's public money goes").
 - **Modo claro/oscuro (Q7):** sigue al sistema, con interruptor (patrón Por decreto: `data-theme` en `<html>`, script inline antes del pintado). Cada categoría lleva color **y** icono o patrón.
 - **Sankey en móvil (Q5):** <600 px → barra de 100 € dividida en filas horizontales que se despliegan en grupos; ≥600 px → Sankey horizontal. El mismo modelo de datos y la misma animación de expansión.
 - **Partículas (Q6):** sutiles, en Canvas sobre el SVG, con densidad proporcional al flujo; solo en la animación inicial y en el flujo seleccionado. Desactivadas con `prefers-reduced-motion` o con la pestaña oculta.

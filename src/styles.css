@@ -233,6 +233,8 @@ label.check input { accent-color: var(--ink); width: 16px; height: 16px; }
 .chip.link { text-decoration: underline; text-underline-offset: 3px; }
 .presets .chip { border: 1px solid var(--hair); border-radius: 999px; background: var(--panel); padding: 5px 10px; min-height: 32px; font-variant-numeric: tabular-nums; }
 .presets .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+/* En móvil bastan los selectores Desde/Hasta. */
+@media (max-width: 599px) { .presets { display: none; } }
 .tline { fill: none; stroke-linejoin: round; stroke-linecap: round; }
 .tline.prov { stroke-dasharray: 3 4; }
 .ref100 { stroke: var(--muted); stroke-dasharray: 4 3; }
